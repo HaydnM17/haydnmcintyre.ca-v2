@@ -1239,6 +1239,74 @@
      and submit within two seconds of the page loading. */
   var openedAt = Date.now();
 
+  /* Cloudflare Turnstile. The public site key sits in data-sitekey on
+     .ts-slot in index.html. Empty means not switched on yet: the script is never
+     loaded and the form works exactly as before. The widget only appears if
+     Cloudflare wants the visitor to do something (interaction-only). It loads
+     when the form nears the screen, so nothing third party runs during the hero. */
+  var tsSlot = form.querySelector(".ts-slot");
+  var tsKey = tsSlot ? (tsSlot.getAttribute("data-sitekey") || "").trim() : "";
+  var tsToken = "";
+  var tsWidget = null;
+  var tsRequested = false;
+
+  var loadTurnstile = function () {
+    if (!tsKey || tsRequested) return;
+    tsRequested = true;
+    var tag = doc.createElement("script");
+    tag.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    tag.async = true;
+    tag.onload = function () {
+      if (!win.turnstile) return;
+      tsWidget = win.turnstile.render(tsSlot, {
+        sitekey: tsKey,
+        action: "contact",
+        theme: "dark",
+        appearance: "interaction-only",
+        callback: function (token) { tsToken = token; },
+        "expired-callback": function () { tsToken = ""; },
+        "error-callback": function () { tsToken = ""; }
+      });
+    };
+    doc.head.appendChild(tag);
+  };
+
+  if (tsKey) {
+    if ("IntersectionObserver" in win) {
+      var tsWatch = new IntersectionObserver(function (entries) {
+        if (entries.some(function (en) { return en.isIntersecting; })) {
+          tsWatch.disconnect();
+          loadTurnstile();
+        }
+      }, { rootMargin: "800px 0px" });
+      tsWatch.observe(form);
+    } else {
+      loadTurnstile();
+    }
+    form.addEventListener("focusin", loadTurnstile);
+  }
+
+  /* A token is single use, so every attempt, sent or not, asks for a fresh one. */
+  var resetTurnstile = function () {
+    tsToken = "";
+    if (tsWidget !== null && win.turnstile) win.turnstile.reset(tsWidget);
+  };
+
+  /* Gives the check up to eight seconds to finish if someone is quicker than it. */
+  var withToken = function (go) {
+    if (!tsKey || tsToken) { go(); return; }
+    loadTurnstile();
+    setStatus("Checking the form is safe to send...");
+    var waited = 0;
+    var timer = win.setInterval(function () {
+      waited += 250;
+      if (tsToken || waited >= 8000) {
+        win.clearInterval(timer);
+        go();
+      }
+    }, 250);
+  };
+
   /* Last resort when the endpoint is missing or unreachable. The message the
      visitor typed is never thrown away, it just goes out through their own
      mail app instead. */
@@ -1268,32 +1336,41 @@
     };
 
     submit.disabled = true;
-    setStatus("Sending...");
+    withToken(function () {
+      setStatus("Sending...");
+      data["cf-turnstile-response"] = tsToken;
 
-    fetch(form.action, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(data)
-    })
-      .then(function (res) {
-        if (res.ok) {
-          form.reset();
-          setStatus("Sent. Thanks, I will get back to you.", "ok");
-          return;
-        }
-        /* 501 means the endpoint is live but no mail provider is configured. */
-        if (res.status === 501) {
-          handOffToMailApp(data);
-          return;
-        }
-        setStatus("That did not send. You can email me instead.", "bad");
+      fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data)
       })
-      .catch(function () {
-        /* No endpoint at all: opened as a local file, or the network is down. */
-        handOffToMailApp(data, "Could not reach the server. Opening your email app instead.");
-      })
-      .finally(function () {
-        submit.disabled = false;
-      });
+        .then(function (res) {
+          if (res.ok) {
+            form.reset();
+            setStatus("Sent. Thanks, I will get back to you.", "ok");
+            return;
+          }
+          /* 501 means the endpoint is live but no mail provider is configured. */
+          if (res.status === 501) {
+            handOffToMailApp(data);
+            return;
+          }
+          /* 403 is the Turnstile check failing or missing. */
+          if (res.status === 403) {
+            setStatus("Please try again. If it keeps failing, call or text me at (905) 347-0377.", "bad");
+            return;
+          }
+          setStatus("That did not send. You can email me instead.", "bad");
+        })
+        .catch(function () {
+          /* No endpoint at all: opened as a local file, or the network is down. */
+          handOffToMailApp(data, "Could not reach the server. Opening your email app instead.");
+        })
+        .finally(function () {
+          resetTurnstile();
+          submit.disabled = false;
+        });
+    });
   });
 })();

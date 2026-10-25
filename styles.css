@@ -1097,6 +1097,7 @@ main[data-page="portfolio"] #websites { padding-top: 34vh; }
 .form-status[data-state="ok"] { color: var(--success); }
 .form-status[data-state="bad"] { color: var(--danger); }
 .form-status:empty { display: none; }
+.ts-slot:empty { display: none; }
 
 /* ---- Portfolio page --------------------------------------------------- */
 .pf-intro { animation: in-soft 1.05s var(--ease-out) 0.1s both; }

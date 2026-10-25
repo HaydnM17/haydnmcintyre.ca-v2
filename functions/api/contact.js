@@ -26,12 +26,67 @@
  * through Resend instead, which delivers to any address rather than only to
  * verified ones. CONTACT_TO and CONTACT_FROM still apply.
  *
+ * TURNSTILE_SECRET_KEY (optional, add it as a Secret) switches on Cloudflare
+ * Turnstile. Create the widget in Turnstile (Managed, hostnames apex and www),
+ * put its public site key in the page, and add the secret key here. Until it is
+ * set the form works as before. Once it is set, a missing or failed token is
+ * refused with a 403 and code "turnstile". GET /api/contact reports it as
+ * "turnstile": true or false.
+ *
  * With none of it configured the endpoint answers 501 and the front end falls
  * back to opening the visitor's mail app, so the form is never a dead end.
  */
 
 const LIMITS = { name: 120, email: 200, message: 6000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+/* Must match data-action on the widget in the page. */
+const TURNSTILE_ACTION = "contact";
+
+/* Real local customers do not send Telegram or WhatsApp links, and they rarely
+   paste more than a link or two. Messages like that are dropped silently. */
+const CHAT_LINK_RE = /\b(?:t\.me|wa\.me)\//i;
+const ANY_LINK_RE = /(?:https?:\/\/|www\.)\S+/gi;
+const MAX_LINKS = 3;
+
+const looksLikeLinkSpam = function (text) {
+  if (CHAT_LINK_RE.test(text)) return true;
+  const links = text.match(ANY_LINK_RE);
+  return Boolean(links && links.length > MAX_LINKS);
+};
+
+const bareHost = function (host) {
+  return String(host || "").toLowerCase().replace(/^www\./, "");
+};
+
+/* Asks Cloudflare whether the Turnstile token is genuine: success, the right
+   action, and the same site the form was served from (apex and www count as
+   one). Any error or timeout counts as a fail, so a bot cannot get past by
+   breaking the check. */
+const turnstileOk = async function (env, request, token) {
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  const body = new URLSearchParams();
+  body.set("secret", env.TURNSTILE_SECRET_KEY);
+  body.set("response", token);
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (ip) body.set("remoteip", ip);
+  try {
+    const res = await fetch(SITEVERIFY, {
+      method: "POST",
+      body: body,
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!res.ok) return false;
+    const result = await res.json();
+    if (!result || result.success !== true) return false;
+    if (result.action && result.action !== TURNSTILE_ACTION) return false;
+    return bareHost(result.hostname) === bareHost(new URL(request.url).hostname);
+  } catch (err) {
+    console.log("contact: turnstile check failed", String(err));
+    return false;
+  }
+};
 
 const jsonResponse = function (data, status) {
   return new Response(JSON.stringify(data), {
@@ -48,7 +103,9 @@ const jsonResponse = function (data, status) {
 const pageResponse = function (data, status) {
   const line = data.ok
     ? "Message sent. Thanks, you will hear back soon."
-    : "That message did not send. Please send an email instead.";
+    : data.code === "turnstile"
+      ? "The spam check did not pass. Please go back and try again, or send an email instead."
+      : "That message did not send. Please send an email instead.";
   const body =
     '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
@@ -226,7 +283,12 @@ const sendWithResend = function (env, mail) {
    day: curl it and you know in one second whether the form will deliver. */
 export function onRequestGet(context) {
   const how = provider(context.env);
-  return jsonResponse({ ok: true, configured: Boolean(how), provider: how });
+  return jsonResponse({
+    ok: true,
+    configured: Boolean(how),
+    provider: how,
+    turnstile: Boolean(context.env.TURNSTILE_SECRET_KEY)
+  });
 }
 
 export async function onRequestPost(context) {
@@ -255,6 +317,9 @@ export async function onRequestPost(context) {
   const email = oneLine(fields.email, LIMITS.email);
   const message = String(fields.message == null ? "" : fields.message).trim().slice(0, LIMITS.message);
 
+  /* Link spam: answer as if it sent, mail nothing. */
+  if (looksLikeLinkSpam(name + "\n" + message)) return respond({ ok: true }, 200);
+
   const bad = [];
   if (!name) bad.push("name");
   if (!EMAIL_RE.test(email)) bad.push("email");
@@ -263,6 +328,15 @@ export async function onRequestPost(context) {
 
   const how = provider(env);
   if (!how) return respond({ ok: false, code: "not_configured" }, 501);
+
+  /* Turnstile is checked only once its secret is set, so the form keeps working
+     before the widget exists. */
+  if (env.TURNSTILE_SECRET_KEY) {
+    const token = fields["cf-turnstile-response"];
+    if (!(await turnstileOk(env, request, token))) {
+      return respond({ ok: false, code: "turnstile" }, 403);
+    }
+  }
 
   const site = new URL(request.url).hostname;
   const country = (request.cf && request.cf.country) || "unknown";
