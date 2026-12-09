@@ -1613,4 +1613,19 @@ html.no-scene[data-page="home"]:has(.hero-split) .mark-fallback { top: 25vh; wid
 .role-line { margin: 10px 0 0; font: 400 14px/1.5 var(--sans); color: var(--mist); }
 
 /* "See all projects" sits centred under the wheel. */
-.wf-all { margin: 2.5vh 0 0; text-align: center; }
+.wf-head > .btn { flex: 0 0 auto; }
+
+/* Projects page: a quick way to any project. Each category is a button, and
+   the projects inside it are links underneath, so there is no scrolling to
+   find one. */
+.proj-jump {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 26px 22px; margin: 40px 0 0; max-width: 1120px;
+}
+.proj-jump-col { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+.proj-jump .proj-jump-cat { padding: 10px 16px; font-size: 14px; min-height: 0; }
+.proj-jump ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font: 400 14px/1.3 var(--sans); }
+.proj-jump ul a { color: var(--mist); text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.proj-jump ul a:hover, .proj-jump ul a:focus-visible { color: var(--chalk); border-bottom-color: var(--brass); }
+@media (max-width: 1000px) { .proj-jump { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .proj-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; } }

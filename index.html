@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haydn McIntyre">
 <meta property="og:locale" content="en_CA">
-<meta property="og:image" content="https://haydnmcintyre.ca/og.jpg?v=23">
+<meta property="og:image" content="https://haydnmcintyre.ca/og.jpg?v=24">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Hanken+Grotesk:wght@300..500&display=swap">
-<link rel="stylesheet" href="styles.css?v=52">
+<link rel="stylesheet" href="styles.css?v=57">
 <script>document.documentElement.className += " js booting";document.documentElement.setAttribute("data-page", /^\/portfolio\/?$/.test(location.pathname) || /[?&]p=portfolio\b/.test(location.search) ? "portfolio" : "home");</script>
 <!-- Structured data: the person and the site. No email and no phone in here
      on purpose, the address is assembled at runtime in script.js so scrapers
@@ -176,6 +176,7 @@
         <p class="kicker">Projects</p>
         <h2 class="wf-title">My work</h2>
       </div>
+      <a class="btn" href="/portfolio" data-go="portfolio">See all projects →</a>
     </div>
     <div class="carousel wheel" data-strip data-flat>
       <div class="car-view" tabindex="0" role="group" aria-label="My projects, scrolls sideways">
@@ -257,7 +258,7 @@
               <span class="screen">
                 <span class="reel-slide is-live reel-over">
                   <img decoding="async" class="reel-head" src="assets/work/head-site-desk.jpg" alt="" loading="lazy" width="760" height="46">
-                  <img decoding="async" class="reel-page" src="assets/work/reel-site-desk.jpg" alt="Scrolling through haydnmcintyre.ca: the name and My work wheel, the skills and the about section." loading="lazy" width="760" height="1728">
+                  <img decoding="async" class="reel-page" src="assets/work/reel-site-desk.jpg" alt="Scrolling through haydnmcintyre.ca: the name and Projects wheel, the skills and the about section." loading="lazy" width="760" height="1728">
                 </span>
               </span>
             </div>
@@ -265,7 +266,7 @@
               <span class="screen">
                 <span class="reel-slide is-live reel-over">
                   <img decoding="async" class="reel-head" src="assets/work/head-site-mob.jpg" alt="" loading="lazy" width="390" height="76">
-                  <img decoding="async" class="reel-page" src="assets/work/reel-site-mob.jpg" alt="Scrolling through haydnmcintyre.ca on a phone: the name and My work wheel, the skills and the about section." loading="lazy" width="390" height="4012">
+                  <img decoding="async" class="reel-page" src="assets/work/reel-site-mob.jpg" alt="Scrolling through haydnmcintyre.ca on a phone: the name and Projects wheel, the skills and the about section." loading="lazy" width="390" height="4012">
                 </span>
               </span>
             </div>
@@ -309,6 +310,20 @@
           </div>
           <p class="pv-title">Mobile app</p>
           <p class="pv-name">Calorie Tracker</p>
+        </a>
+        <a class="preview wheel-cell" href="/portfolio#neon-runner" data-go="portfolio:neon-runner">
+          <div class="pv-stage pv-mob">
+            <div class="frame-phone" data-reel>
+              <span class="screen">
+                <span class="reel-slide is-live"><img decoding="async" class="reel-page" src="assets/work/neon-runner-01.jpg" alt="The Neon Runner splash screen with the game logo and a loading bar." loading="lazy" width="540" height="1200"></span>
+                <span class="reel-slide"><img decoding="async" class="reel-page" src="assets/work/neon-runner-02.jpg" alt="The Tap to Start screen: three neon lanes with the hover car above the left and right buttons." loading="lazy" width="540" height="1200"></span>
+                <span class="reel-slide"><img decoding="async" class="reel-page" src="assets/work/neon-runner-03.jpg" alt="Mid-game: red crates falling down three lanes toward the car, with the score at the bottom." loading="lazy" width="540" height="1200"></span>
+                <span class="reel-slide"><img decoding="async" class="reel-page" src="assets/work/neon-runner-04.jpg" alt="The Game Over screen with the final score and a prompt to play again." loading="lazy" width="540" height="1200"></span>
+              </span>
+            </div>
+          </div>
+          <p class="pv-title">Mobile game</p>
+          <p class="pv-name">Neon Runner</p>
         </a>
         <a class="preview wheel-cell" href="/portfolio#data" data-go="portfolio:data">
           <div class="pv-stage pv-app">
@@ -360,12 +375,10 @@
       <button class="car-btn car-prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
       <button class="car-btn car-next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-r"/></svg></button>
     </div>
-    <p class="wf-all"><a class="btn" href="/portfolio" data-go="portfolio">See all projects →</a></p>
   </section>
 
   <section class="sec" id="skills">
     <div class="approach" data-approach>
-      <p class="kicker kicker-plain">From my projects</p>
       <h2 class="h2">Skills</h2>
       <div class="skills-grid">
         <div class="skill">
@@ -390,7 +403,7 @@
         </div>
         <div class="skill">
           <h3>Professional</h3>
-          <ul class="chips"><li>Leading a team</li><li>Turning client needs into features</li><li>Collaborating through Git and GitHub</li><li>Planning a self-directed project</li><li>Answering business questions with data</li><li>Privacy by design</li><li>Researching a business before designing for it</li><li>Refactoring after feedback</li></ul>
+          <ul class="chips"><li>Leading a team</li><li>Turning client needs into features</li><li>Collaborating through Git and GitHub</li><li>Planning and finishing a self-directed project</li><li>Answering business questions with data</li><li>Privacy by design</li><li>Researching a business before designing for it</li><li>Refactoring after feedback</li></ul>
         </div>
       </div>
     </div>
@@ -496,10 +509,48 @@
 
   <section class="sec sec-intro">
     <div class="pf-intro prose">
-      <p class="kicker">Projects</p>
-      <h1 class="h1">My work</h1>
+      <h1 class="h1">Projects</h1>
       <p class="role">Haydn McIntyre, Software Developer</p>
-      <p>Eleven projects across web, mobile, data and games, including six websites, five of them concepts. Each one shows what it does and the skills it highlights, with its code on GitHub where it can be shared.</p>
+      <p>Each one shows what it does and the skills it highlights, with its code on GitHub where it can be shared.</p>
+      <nav class="proj-jump" aria-label="Jump to a project">
+        <div class="proj-jump-col">
+          <a class="btn proj-jump-cat" href="/portfolio#web-app" data-go="portfolio:web-app">Web applications</a>
+          <ul>
+            <li><a href="/portfolio#web-app" data-go="portfolio:web-app">Movement Unlimited</a></li>
+          </ul>
+        </div>
+        <div class="proj-jump-col">
+          <a class="btn proj-jump-cat" href="/portfolio#mobile" data-go="portfolio:mobile">Mobile apps</a>
+          <ul>
+            <li><a href="/portfolio#mobile" data-go="portfolio:mobile">Workout Tracker</a></li>
+            <li><a href="/portfolio#calorie-tracker" data-go="portfolio:calorie-tracker">Calorie Tracker</a></li>
+            <li><a href="/portfolio#neon-runner" data-go="portfolio:neon-runner">Neon Runner</a></li>
+          </ul>
+        </div>
+        <div class="proj-jump-col">
+          <a class="btn proj-jump-cat" href="/portfolio#data" data-go="portfolio:data">Data and reporting</a>
+          <ul>
+            <li><a href="/portfolio#data" data-go="portfolio:data">Contoso Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="proj-jump-col">
+          <a class="btn proj-jump-cat" href="/portfolio#games" data-go="portfolio:games">Games</a>
+          <ul>
+            <li><a href="/portfolio#games" data-go="portfolio:games">Mario Cloud Coin Hunter</a></li>
+          </ul>
+        </div>
+        <div class="proj-jump-col">
+          <a class="btn proj-jump-cat" href="/portfolio#websites" data-go="portfolio:websites">Websites</a>
+          <ul>
+            <li><a href="/portfolio#websites" data-go="portfolio:websites">Glamour Nails</a></li>
+            <li><a href="/portfolio#bff-groomer" data-go="portfolio:bff-groomer">BFF Groomer</a></li>
+            <li><a href="/portfolio#roberts-renovations" data-go="portfolio:roberts-renovations">Roberts Renovations</a></li>
+            <li><a href="/portfolio#healing-bench" data-go="portfolio:healing-bench">The Healing Bench</a></li>
+            <li><a href="/portfolio#brick-beam" data-go="portfolio:brick-beam">Brick &amp; Beam</a></li>
+            <li><a href="/portfolio#this-site" data-go="portfolio:this-site">haydnmcintyre.ca</a></li>
+          </ul>
+        </div>
+      </nav>
       <ul class="links-inline">
         <li><a class="text-link" href="/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
         <li><a class="text-link" href="#contact" data-mail>Email me</a></li>
@@ -564,7 +615,7 @@
             <dt>Primary skills</dt>
             <dd><ul class="chips"><li>C#</li><li>.NET MAUI</li><li>XAML</li><li>MVVM</li><li>SQLite</li><li>Android</li><li>Mobile UI design</li></ul></dd>
             <dt>Secondary skills</dt>
-            <dd><ul class="chips"><li>Planning a self-directed project</li><li>One data model for lifting and cardio</li></ul></dd>
+            <dd><ul class="chips"><li>Planning and finishing a self-directed project</li><li>One data model for lifting and cardio</li></ul></dd>
           </dl>
           <div class="btn-row">
             <a class="btn" href="https://github.com/HaydnM17/WorkoutApp" rel="noopener">
@@ -620,6 +671,35 @@
             <button class="car-cell" type="button"><img src="assets/work/ct-02-add.jpg" loading="lazy" decoding="async" alt="Adding food: a single item or a whole meal, with saved foods in the dropdown."></button>
             <button class="car-cell" type="button"><img src="assets/work/ct-03-history.jpg" loading="lazy" decoding="async" alt="History: each past day with its total, items, and how far over or under the goal it went."></button>
             <button class="car-cell" type="button"><img src="assets/work/ct-04-settings.jpg" loading="lazy" decoding="async" alt="Settings: the daily goal, meals per day, saved foods, and the privacy policy with the option to withdraw consent."></button>
+          </div>
+          </div>
+          <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
+          <button class="car-btn car-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-r"/></svg></button>
+        </div>
+      </article>
+    </div>
+    </div>
+    <div class="sec-more" id="neon-runner">
+    <div class="approach" data-approach>
+      <article class="project project-wide">
+        <div>
+          <p class="kicker">Android · Java</p>
+          <h3 class="h3">Neon Runner</h3>
+          <p class="blurb">A three-lane dodging game for Android. I built the game loop on a SurfaceView and thread, with spawning, collision detection, scoring and a speed ramp, plus splash, start and game over screens.</p>
+          <dl class="role-list">
+            <dt>Primary skills</dt>
+            <dd><ul class="chips"><li>Java</li><li>Android</li><li>Android Studio</li><li>Gradle</li><li>Game loop</li><li>Collision detection</li><li>Canvas graphics</li><li>Mobile UI design</li></ul></dd>
+            <dt>Secondary skills</dt>
+            <dd><ul class="chips"><li>Planning and finishing a self-directed project</li></ul></dd>
+          </dl>
+        </div>
+        <div class="carousel carousel-wk" data-strip>
+          <div class="car-view" tabindex="0" role="group" aria-label="Neon Runner screenshots, scrolls sideways">
+          <div class="car-track">
+            <button class="car-cell" type="button"><img src="assets/work/neon-runner-01.jpg" loading="lazy" decoding="async" alt="The Neon Runner splash screen with the game logo and a loading bar."></button>
+            <button class="car-cell" type="button"><img src="assets/work/neon-runner-02.jpg" loading="lazy" decoding="async" alt="The Tap to Start screen: three neon lanes with the hover car above the left and right buttons."></button>
+            <button class="car-cell" type="button"><img src="assets/work/neon-runner-03.jpg" loading="lazy" decoding="async" alt="Mid-game: red crates falling down three lanes toward the car, with the score at the bottom."></button>
+            <button class="car-cell" type="button"><img src="assets/work/neon-runner-04.jpg" loading="lazy" decoding="async" alt="The Game Over screen with the final score and a prompt to play again."></button>
           </div>
           </div>
           <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
@@ -710,7 +790,7 @@
             <dt>Primary skills</dt>
             <dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive design</li><li>Web accessibility</li><li>IntersectionObserver</li><li>Visual design</li></ul></dd>
             <dt>Secondary skills</dt>
-            <dd><ul class="chips"><li>Researching a business before designing for it</li><li>Planning a self-directed project</li></ul></dd>
+            <dd><ul class="chips"><li>Researching a business before designing for it</li><li>Planning and finishing a self-directed project</li></ul></dd>
           </dl>
           <div class="btn-row">
             <a class="btn" href="https://haydnm17.github.io/glamour-nails/" rel="noopener">
@@ -740,9 +820,11 @@
           <p class="blurb">A concept website for a home-based pet groomer in St. Catharines, with service cards and a sliding gallery. It is not affiliated with the groomer and is not its official site.</p>
           <dl class="role-list">
             <dt>Primary skills</dt>
-            <dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive design</li><li>Web accessibility</li><li>Visual design</li></ul></dd>
+            <dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive design</li><li>Web accessibility</li>
+            <li>IntersectionObserver</li><li>Visual design</li></ul></dd>
             <dt>Secondary skills</dt>
-            <dd><ul class="chips"><li>Researching a business before designing for it</li></ul></dd>
+            <dd><ul class="chips"><li>Researching a business before designing for it</li>
+            <li>Planning and finishing a self-directed project</li></ul></dd>
           </dl>
           <div class="btn-row">
             <a class="btn" href="https://haydnm17.github.io/bff-groomer/" rel="noopener">
@@ -773,7 +855,8 @@
           <p class="blurb">A concept website I designed and built for a renovation company in Beamsville, with a scroll-driven build film, a gallery of finished work and a quote form. It is not affiliated with the company and is not its official site.</p>
           <dl class="role-list">
             <dt>Primary skills</dt>
-            <dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive design</li><li>Web accessibility</li><li>Scroll-scrubbed video</li><li>Visual design</li></ul></dd>
+            <dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive design</li><li>Web accessibility</li>
+            <li>IntersectionObserver</li><li>Scroll-scrubbed video</li><li>Visual design</li></ul></dd>
             <dt>Secondary skills</dt>
             <dd><ul class="chips"><li>Researching a business before designing for it</li><li>Planning and finishing a self-directed project</li></ul></dd>
           </dl>
@@ -806,7 +889,8 @@
           <p class="blurb">A concept website I designed and built for a massage therapy clinic in Beamsville, with a scroll-driven hero film, a treatments list and a booking section. It is not affiliated with the clinic and is not its official site.</p>
           <dl class="role-list">
             <dt>Primary skills</dt>
-            <dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive design</li><li>Web accessibility</li><li>Canvas animation</li><li>Visual design</li></ul></dd>
+            <dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive design</li><li>Web accessibility</li>
+            <li>IntersectionObserver</li><li>Canvas animation</li><li>Visual design</li></ul></dd>
             <dt>Secondary skills</dt>
             <dd><ul class="chips"><li>Researching a business before designing for it</li><li>Planning and finishing a self-directed project</li></ul></dd>
           </dl>
@@ -839,7 +923,8 @@
           <p class="blurb">A concept website I designed and built for a coffee shop in Beamsville, with an espresso pour that plays as you scroll, a menu board and a photo gallery. It is not affiliated with the shop and is not its official site.</p>
           <dl class="role-list">
             <dt>Primary skills</dt>
-            <dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive design</li><li>Web accessibility</li><li>Canvas animation</li><li>Visual design</li></ul></dd>
+            <dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive design</li><li>Web accessibility</li>
+            <li>IntersectionObserver</li><li>Canvas animation</li><li>Visual design</li></ul></dd>
             <dt>Secondary skills</dt>
             <dd><ul class="chips"><li>Researching a business before designing for it</li><li>Planning and finishing a self-directed project</li></ul></dd>
           </dl>
@@ -872,7 +957,9 @@
           <p class="blurb">My own portfolio site, designed and built from scratch in plain HTML, CSS and JavaScript with no framework or build step. A three.js scene draws the HM mark in a starfield, and every page works from a phone up.</p>
           <dl class="role-list">
             <dt>Primary skills</dt>
-            <dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>three.js</li><li>WebGL</li><li>Responsive design</li><li>Web accessibility</li></ul></dd>
+            <dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>three.js</li><li>WebGL</li><li>Responsive design</li><li>Web accessibility</li>
+            <li>Visual design</li>
+            <li>IntersectionObserver</li></ul></dd>
             <dt>Secondary skills</dt>
             <dd><ul class="chips"><li>Planning and finishing a self-directed project</li></ul></dd>
           </dl>
@@ -885,7 +972,7 @@
         <div class="carousel carousel-wide carousel-site" data-strip>
           <div class="car-view" tabindex="0" role="group" aria-label="haydnmcintyre.ca screenshots, scrolls sideways">
           <div class="car-track">
-            <button class="car-cell" type="button"><img src="assets/work/site-desk-1.jpg" loading="lazy" decoding="async" alt="The home page of haydnmcintyre.ca: my name and title over a dark green nebula, with the My work wheel of projects below."></button>
+            <button class="car-cell" type="button"><img src="assets/work/site-desk-1.jpg" loading="lazy" decoding="async" alt="The home page of haydnmcintyre.ca: my name and title over a dark green nebula, with the Projects wheel of projects below."></button>
             <button class="car-cell" type="button"><img src="assets/work/site-desk-2.jpg" loading="lazy" decoding="async" alt="The Projects page: the Movement Unlimited article with its description, skill chips and a sideways strip of screenshots."></button>
             <button class="car-cell" type="button"><img src="assets/work/site-desk-3.jpg" loading="lazy" decoding="async" alt="The Skills section: languages, frameworks, data, design and architecture, tools and professional skills as chips."></button>
           </div>
@@ -941,6 +1028,6 @@
 <div class="grain" aria-hidden="true"></div>
 
 <script src="space-scene.js?v=47" defer></script>
-<script src="script.js?v=52" defer></script>
+<script src="script.js?v=57" defer></script>
 </body>
 </html>
