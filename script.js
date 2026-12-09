@@ -573,6 +573,8 @@
       var max = maxScroll();
       Array.prototype.forEach.call(main.children, function (sec) {
         if (sec.tagName !== "SECTION") return;
+        /* The work wheel is the bottom half of the opening screen, so it is not a stop of its own: up from Skills goes to the very top. */
+        if (sec.id === "portfolio" && sec.classList.contains("work-first")) return;
         out.push(Math.min(anchorTop(sec), max));
       });
       return out;
