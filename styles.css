@@ -1633,3 +1633,12 @@ html.no-scene[data-page="home"]:has(.hero-split) .mark-fallback { top: 25vh; wid
   .proj-jump ul { justify-items: center; }
 }
 @media (min-width: 640px) and (max-width: 1000px) { .proj-jump-col { flex-basis: calc(33.333% - 14px); } }
+
+/* Header and menu: GitHub and LinkedIn as gold icons, and the same icons beside the About and Contact links. */
+.nav > a.nav-ico:not(.btn) { display: inline-flex; align-items: center; color: var(--brass); padding: 8px 0; transition: color 0.2s, transform 0.2s; }
+.nav > a.nav-ico:not(.btn):hover, .nav > a.nav-ico:not(.btn):focus-visible { color: var(--chalk); transform: translateY(-1px); }
+.nav .nav-ico + .nav-ico { margin-left: -12px; }
+.ico-link { display: inline-flex; align-items: center; gap: 9px; }
+.ico-link svg { flex: 0 0 auto; color: var(--brass); }
+.mobile-nav a.mnav-social { display: flex; align-items: center; gap: 12px; }
+.mobile-nav a.mnav-social svg { color: var(--brass); flex: 0 0 auto; }
