@@ -297,8 +297,16 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         var tan = Math.tan(camera.fov * Math.PI / 360);
-        var dW = (W / 0.56) / (2 * tan * camera.aspect), dH = (HGT / 0.4) / (2 * tan);
+        // mark-h is the mark's share of the frame height (0.4 unless the page
+        // asks for a smaller one); frame-y lifts the whole picture by that share
+        // of the frame, so a page can hang the mark higher than the middle.
+        // Both are the page's own: an inset copy always frames as before.
+        var mh = inset ? 0.4 : num(self, 'mark-h', 0.4), fy = inset ? 0 : num(self, 'frame-y', 0);
+        self._mh = mh; self._fy = fy;
+        var dW = (W / 0.56) / (2 * tan * camera.aspect), dH = (HGT / mh) / (2 * tan);
         self._d0 = Math.max(dW, dH);
+        if (fy) camera.setViewOffset(w, h, 0, fy * h, w, h);
+        else if (camera.view && camera.view.enabled) camera.clearViewOffset();
         // The side mark is measured off the frame too, so it keeps its share of
         // the screen at any size. The copy beside it runs to a fixed width
         // rather than a share of one, so on a narrow window the mark takes what
@@ -392,6 +400,10 @@
       var dt = this._last ? Math.min((now - this._last) / 1000, 0.05) : 0; this._last = now;
       if (!this._reduce) this._t += dt;
       var t = this._t;
+
+      // The page changes mark-h and frame-y when it switches between home and
+      // the projects page; re-frame on the change only.
+      if (!this._inset && (num(this, 'mark-h', 0.4) !== this._mh || num(this, 'frame-y', 0) !== this._fy)) this._frame();
 
       // Camera: the whole page is one push forward. Lerped so the ride is smooth.
       // Inside a preview the push is the reel's: the page it is showing is a

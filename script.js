@@ -46,13 +46,13 @@
   var SITE = "https://haydnmcintyre.ca";
   var meta = {
     home: {
-      title: "Haydn McIntyre, Full Stack Developer",
-      description: "Haydn McIntyre, full stack developer. Fully customized websites, web apps, and the software behind them.",
+      title: "Haydn McIntyre, Software Developer",
+      description: "Haydn McIntyre, a software developer in Niagara, Ontario. Web, mobile, data and game projects with the skills behind each one, plus resume and contact details.",
       canonical: SITE + "/"
     },
     portfolio: {
-      title: "Haydn McIntyre Portfolio",
-      description: "Websites, web applications and mobile apps designed and built by Haydn McIntyre, with the stack behind each one and exactly what I was responsible for.",
+      title: "Haydn McIntyre, Projects",
+      description: "Five projects by Haydn McIntyre across web, mobile, data and games, each with what it does, the skills it highlights, and its code on GitHub.",
       canonical: SITE + "/portfolio"
     }
   };
@@ -394,12 +394,27 @@
     var vh = win.innerHeight;
     var y = win.scrollY;
     var onHome = current === "home" && hero;
-    var gate = onHome ? Math.max(1, hero.offsetHeight - vh) : 1000;
+    /* A hero with data-gate (the split one on the job portfolio) is no taller
+       than the screen, so the fly-through runs over that share of a screen of
+       scroll instead of over the hero's own extra height. */
+    var heroGate = hero && parseFloat(hero.getAttribute("data-gate"));
+    var gate = onHome
+      ? (heroGate ? Math.max(1, vh * heroGate) : Math.max(1, hero.offsetHeight - vh))
+      : 1000;
 
     /* Without a hero (the portfolio) the camera starts already past the mark,
        so that page gets the smaller one off to the side of its opening screen
        instead, gone with that screen. */
     if (scene) {
+      /* The split hero hangs a smaller mark higher in the frame; the projects
+         page keeps the scene's own framing. Written on the change only. */
+      if (hero) {
+        var narrowHero = win.innerWidth < 720 && hero.getAttribute("data-frame-y-narrow");
+        var fy = onHome ? (narrowHero || hero.getAttribute("data-frame-y") || "0") : "0";
+        var mh = onHome ? (hero.getAttribute("data-mark-h") || "0.4") : "0.4";
+        if (scene.getAttribute("frame-y") !== fy) scene.setAttribute("frame-y", fy);
+        if (scene.getAttribute("mark-h") !== mh) scene.setAttribute("mark-h", mh);
+      }
       scene.setAttribute("gate", String(gate));
       scene.setAttribute("scroll", String(onHome ? y : y + gate * 1.6));
       var a = onHome ? 0 : clamp(1 - (y / vh) / 0.5);
@@ -593,8 +608,12 @@
          otherwise keep the arrow lit once you were already as far as the
          page goes. */
       reveal(up, beyond(list, y, -1) === null);
-      reveal(down, y >= maxScroll() - EPS || beyond(list, y, 1) === null);
+      /* On the split hero the work wheel runs along the foot of the opening
+         screen, right where this arrow sits, so it waits until you scroll. */
+      var overWheel = current === "home" && splitHero && y < win.innerHeight * 0.4;
+      reveal(down, overWheel || y >= maxScroll() - EPS || beyond(list, y, 1) === null);
     };
+    var splitHero = doc.querySelector(".hero-split");
     syncJump();
   })();
 
@@ -707,7 +726,17 @@
     if (!view || !track || !prev || !next) return;
 
     var originals = Array.prototype.slice.call(track.children);
-    if (originals.length < 2) return;
+    /* One picture: nothing to drift or step through, but a click still
+       opens it full size, like every other strip. */
+    if (originals.length < 2) {
+      track.addEventListener("click", function (e) {
+        var cell = e.target.closest && e.target.closest(".car-cell");
+        if (!cell) return;
+        var imgs = cell.querySelectorAll("img");
+        lightbox.open(imgs[imgs.length - 1], cell);
+      });
+      return;
+    }
 
     /* Three sets, with the drift held in the middle one, so there is always a
        whole set of pictures laid out to the left and to the right of the
@@ -760,8 +789,11 @@
     };
 
     /* Depth: each cell shrinks and dims by how far it sits from the middle. */
+    /* data-flat keeps every cell the same size and strength, the way the
+       home page previews always looked: the work wheel uses it. */
+    var flat = strip.hasAttribute("data-flat");
     var paint = function () {
-      if (motionQuery.matches) return;
+      if (motionQuery.matches || flat) return;
       var mid = view.scrollLeft + view.clientWidth / 2;
       var span = view.clientWidth;
       if (!span) return;

@@ -551,7 +551,7 @@ main[data-page="portfolio"] .sec-intro {
 /* A clear run of empty space under the bio before the first project, so
    Websites is nowhere near the opening screen and arrives on its own. In
    viewport units because the approach threshold is one too. */
-main[data-page="portfolio"] #websites { padding-top: 34vh; }
+main[data-page="portfolio"] #web-app { padding-top: 34vh; }
 
 /* Every section's content sits in one panel that flies in from the vanishing
    point. The script writes transform, opacity and z-index every frame from
@@ -1473,3 +1473,144 @@ main[data-page="portfolio"] #websites { padding-top: 34vh; }
   }
   .btn-row:has(> .btn + .btn) > .btn { flex: 1 1 auto; }
 }
+
+/* ---- Job portfolio: split hero ----------------------------------------
+   The hero is the top half of the opening screen and the work wheel the
+   bottom half, so the projects are on screen from the first moment. The
+   scene hangs a smaller mark higher (data-frame-y and data-mark-h on the
+   hero) and the name sits over the foot of it. The fly-through still runs,
+   over the first screen of scroll (data-gate). */
+.hero-split { height: auto; }
+.hero-split .hero-stick { position: relative; height: 44vh; min-height: 300px; overflow: visible; }
+.hero-split .hero-body { justify-content: flex-end; padding: var(--head-h) var(--gutter) 1.5vh; }
+.hero-split .hero-vignette { top: 66%; width: 64vw; height: 46vh; }
+.hero-split .hero-title {
+  grid-auto-flow: column;
+  font-size: clamp(56px, 6.2vw, 100px);
+}
+/* The name sits over the brass mark, so a soft dark halo keeps the brass
+   half of it readable against the brass behind. */
+.hero-split .hero-title { text-shadow: 0 0 30px rgba(6, 12, 10, 0.75), 0 2px 8px rgba(6, 12, 10, 0.55); }
+.hero-split .hero-kicker { margin-top: 12px; }
+html.no-scene[data-page="home"]:has(.hero-split) .mark-fallback { top: 25vh; width: min(40vw, 26vh * 1.68); }
+
+/* ---- Job portfolio: the work wheel --------------------------------------
+   The live site's animated previews, one per project, in a single row that
+   drifts on its own (the same strip the project screenshots use), so every
+   project comes past without a scroll. */
+.work-first {
+  position: relative; z-index: 2;
+  min-height: 56vh;
+  padding: 1.5vh var(--gutter) 3vh;
+}
+.wf-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 14px 32px;
+}
+.wf-head .kicker { margin: 0 0 10px; }
+.wf-title {
+  margin: 0;
+  font: 300 clamp(40px, 4vw, 60px)/0.9 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--chalk);
+}
+.carousel.wheel {
+  /* As large as the live previews (280px) wherever the screen has the room
+     under the hero, and never so large the labels drop off the first screen. */
+  --H: clamp(150px, min(calc(56vh - 210px), 20vw), 280px);
+  --cw: calc(1.4286 * var(--H));
+  margin-top: 2vh;
+}
+.wheel .car-view { padding-block: 10px 4px; --edge: clamp(2rem, 11vw, 240px); }
+/* Wider screens hold every project at once, so the gaps open up and the ends
+   fade further in, which keeps a project from showing at both ends at once. */
+.wheel .car-track { gap: clamp(56px, 5.5vw, 110px); align-items: flex-end; }
+.wheel .wheel-cell { flex: 0 0 auto; }
+.wheel .car-btn { top: calc(10px + var(--H) / 2); }
+
+/* A frame still waiting for its screenshots. Never a dead click: the whole
+   card still goes to the project. Remove once the captures are in. */
+.pv-pending {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  padding: 12px; text-align: center;
+  background: rgba(229, 180, 87, 0.06);
+  color: var(--brass);
+  font: 500 9px/1.5 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+}
+.screen:has(.pv-pending) { background: var(--ground); }
+/* A drawing on white, shown whole rather than cropped like a page capture. */
+.pv-white { --screen-bg: #FFFFFF; }
+.pv-fit { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* ---- Job portfolio: About and Contact ----------------------------------- */
+.about-sub {
+  margin: 44px 0 0;
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.prose .about-sub + p { margin-top: 14px; }
+.prose p.mission {
+  max-width: 34ch;
+  font: italic 300 28px/1.3 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--chalk);
+}
+.contact-grid .facts { margin-top: 44px; }
+
+@media (max-width: 900px) {
+  .prose p.mission { font-size: 24px; }
+  .wheel .car-track { gap: 36px; }
+}
+@media (max-width: 720px) {
+  .carousel.wheel { --H: clamp(150px, 26vh, 230px); }
+  .hero-split .hero-title { grid-auto-flow: row; font-size: clamp(46px, 13vw, 64px); }
+  .hero-split .hero-body { padding-bottom: 1vh; }
+}
+
+/* ---- Job portfolio: About across the page --------------------------------
+   Background, mission statement and goals side by side over the full width,
+   the facts in one row under them, and all of it stacked on a phone. */
+.about-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 64px;
+  margin-top: 44px;
+  align-items: start;
+}
+.about-col .about-sub { margin-top: 0; }
+.about-col p { max-width: none; }
+.about-col p.mission { max-width: none; font-size: 24px; }
+.facts.facts-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 48px; margin-top: 64px; }
+/* Each fact keeps its value right under its label, whatever the row height. */
+.facts.facts-row > div { align-content: start; }
+.about-wide .btn-row { margin-top: 40px; }
+@media (max-width: 900px) {
+  .about-cols { grid-template-columns: 1fr; gap: 36px; }
+  .facts.facts-row { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 48px; }
+}
+@media (max-width: 520px) {
+  .facts.facts-row { grid-template-columns: 1fr; }
+}
+
+/* A screenshot that fills its frame edge to edge rather than sitting inside it. */
+.pv-cover { object-fit: cover; object-position: center top; }
+
+/* Website concepts: the captures are 16:10 like the cell, so they fill it
+   edge to edge on a dark ground instead of sitting in a white box. */
+.carousel-site { --car-bg: #0b0f0e; }
+.carousel-site .car-cell img { object-fit: cover; object-position: center top; }
+
+/* Compact skill bubbles inside project write-ups */
+.role-list { margin-top: 16px; padding-top: 14px; }
+.role-list dd { margin: 8px 0 0; }
+.role-list dd + dt { margin-top: 14px; }
+.role-list .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; font: inherit; }
+.role-list .chips li { padding: 5px 11px; }
+.role-list .chips li::before { content: none; display: none; }
+.role-line { margin: 10px 0 0; font: 400 14px/1.5 var(--sans); color: var(--mist); }
+
+/* "See all projects" sits centred under the wheel. */
+.wf-all { margin: 2.5vh 0 0; text-align: center; }
