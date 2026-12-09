@@ -442,6 +442,11 @@
        crawl, standing upright as they reach you, then sweeping past overhead.
        Layout position is read from the untransformed parent so the projection
        never feeds back into itself. */
+    /* The wheel stays in front of an incoming panel until it has mostly scrolled
+       away. Otherwise the panel, still faint and far off, is drawn over the
+       previews and reads as seeing through them. */
+    var wheelSec = doc.getElementById("portfolio");
+    var wheelHolds = !!wheelSec && wheelSec.getBoundingClientRect().bottom > vh * 0.12;
     panels.forEach(function (el) {
       var h = el.offsetHeight;
       if (!h) return;   /* on the page that is not showing */
@@ -458,7 +463,7 @@
       var z = PERSP * (1 - 1 / k);
       var dy = (1 - q) * (vh * 0.5 - (top + h / 2)) / k;   /* far panels gather at the vanishing point */
       el.style.opacity = String(Math.pow(q, 0.6) * (1 - x));
-      el.style.zIndex = String(1 + Math.round(q * 4 + x * 4));
+      el.style.zIndex = wheelHolds ? "1" : String(1 + Math.round(q * 4 + x * 4));
 
       /* Standing still at full size, drop the transform entirely rather than
          write an identity one. Under perspective the panel keeps a composited
