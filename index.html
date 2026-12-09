@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Hanken+Grotesk:wght@300..500&display=swap">
-<link rel="stylesheet" href="styles.css?v=45">
+<link rel="stylesheet" href="styles.css?v=46">
 <script>document.documentElement.className += " js booting";document.documentElement.setAttribute("data-page", /^\/portfolio\/?$/.test(location.pathname) || /[?&]p=portfolio\b/.test(location.search) ? "portfolio" : "home");</script>
 <!-- Structured data. Tells search engines that the site, the person and the
      work are one entity, which is what puts a name in a knowledge panel rather
@@ -212,7 +212,9 @@
         <div class="drop-panel">
           <a href="/portfolio#websites" data-go="portfolio:websites">Websites</a>
           <a href="/portfolio#web-app" data-go="portfolio:web-app">Web application</a>
-          <a href="/portfolio#mobile" data-go="portfolio:mobile">Mobile app</a>
+          <a href="/portfolio#mobile" data-go="portfolio:mobile">Mobile apps</a>
+          <a href="/portfolio#data" data-go="portfolio:data">Data and reporting</a>
+          <a href="/portfolio#games" data-go="portfolio:games">Games</a>
           <a href="/portfolio#skills" data-go="portfolio:skills">Technical skills</a>
         </div>
       </div>
@@ -235,7 +237,9 @@
   <a href="/portfolio" data-go="portfolio">Portfolio</a>
   <a class="sub" href="/portfolio#websites" data-go="portfolio:websites">Websites</a>
   <a class="sub" href="/portfolio#web-app" data-go="portfolio:web-app">Web application</a>
-  <a class="sub" href="/portfolio#mobile" data-go="portfolio:mobile">Mobile app</a>
+  <a class="sub" href="/portfolio#mobile" data-go="portfolio:mobile">Mobile apps</a>
+  <a class="sub" href="/portfolio#data" data-go="portfolio:data">Data and reporting</a>
+  <a class="sub" href="/portfolio#games" data-go="portfolio:games">Games</a>
   <a class="sub" href="/portfolio#skills" data-go="portfolio:skills">Technical skills</a>
   <a href="/#process" data-go="home:process">How it works</a>
   <a href="/#about" data-go="home:about">About</a>
@@ -707,6 +711,23 @@
                 <li>Azure deployment and release configuration</li>
               </ul>
             </dd>
+            <dt>Primary skills</dt>
+            <dd>
+              <ul>
+                <li>Full-stack web development in C# and ASP.NET Core MVC</li>
+                <li>Relational database design with Entity Framework</li>
+                <li>Authentication and role-based access with ASP.NET Identity</li>
+                <li>Cloud deployment on Azure</li>
+              </ul>
+            </dd>
+            <dt>Secondary skills</dt>
+            <dd>
+              <ul>
+                <li>Leading a team of five through a client project</li>
+                <li>Turning a client's needs into working features</li>
+                <li>Bringing a team's work together through Git and GitHub</li>
+              </ul>
+            </dd>
           </dl>
           <ul class="chips">
             <li>ASP.NET Core</li><li>C#</li><li>Entity Framework</li><li>SQL Server</li><li>Razor</li><li>Azure</li>
@@ -747,6 +768,24 @@
           <p class="kicker">Android</p>
           <h3 class="h3">Workout Tracker</h3>
           <p class="blurb">An Android app for planning workouts and logging them as you go. It tracks sets, reps, time and distance, so lifting and cardio both fit rather than everything being forced into one shape. Sessions build up over time into figures worth looking back on.</p>
+          <dl class="role-list">
+            <dt>Primary skills</dt>
+            <dd>
+              <ul>
+                <li>Mobile development in C# and .NET MAUI</li>
+                <li>MVVM architecture with data binding</li>
+                <li>Local data storage with SQLite</li>
+                <li>Mobile UI design for every screen</li>
+              </ul>
+            </dd>
+            <dt>Secondary skills</dt>
+            <dd>
+              <ul>
+                <li>Planning and finishing a self-directed project</li>
+                <li>Designing one data model that fits both lifting and cardio</li>
+              </ul>
+            </dd>
+          </dl>
           <ul class="chips">
             <li>.NET MAUI</li><li>C#</li><li>SQLite</li><li>MVVM</li><li>Android</li>
           </ul>
@@ -770,6 +809,152 @@
             <button class="car-cell" type="button"><img src="assets/work/wk-10-history.webp" loading="lazy" decoding="async" alt="Workout history."></button>
             <button class="car-cell" type="button"><img src="assets/work/wk-11-stats.webp" loading="lazy" decoding="async" alt="Statistics built up over time."></button>
             <button class="car-cell" type="button"><img src="assets/work/wk-12-calendar.webp" loading="lazy" decoding="async" alt="The workout calendar."></button>
+          </div>
+          </div>
+          <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
+          <button class="car-btn car-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-r"/></svg></button>
+        </div>
+      </article>
+    </div>
+    <div class="sec-more" id="calorie-tracker">
+    <div class="approach" data-approach>
+      <article class="project project-wide">
+        <div>
+          <p class="kicker">Android · Java</p>
+          <h3 class="h3">Calorie Tracker</h3>
+          <p class="blurb">An Android app for logging calories the moment you eat, built from a client case: someone tracking calories on paper and in Excel who kept falling off the habit. Pick a day, add single foods or whole meals, and see the total against a daily goal, what is left, and a target for each meal or snack. Saved foods and meals fill the dropdowns most used first, entries can be edited, copied to another day or deleted, and a history view brings any past day back. Everything stays on the phone in SQLite, behind a one-time privacy agreement.</p>
+          <dl class="role-list">
+            <dt>Primary skills</dt>
+            <dd>
+              <ul>
+                <li>Android development in Java with Android Studio</li>
+                <li>SQLite database design: seven related tables with foreign keys</li>
+                <li>Multi-screen navigation with activities and intents</li>
+                <li>Mobile UI with Material Components</li>
+              </ul>
+            </dd>
+            <dt>Secondary skills</dt>
+            <dd>
+              <ul>
+                <li>Turning a client's written case into features</li>
+                <li>Privacy by design: local-only data and a consent screen</li>
+              </ul>
+            </dd>
+          </dl>
+          <ul class="chips">
+            <li>Java</li><li>Android</li><li>SQLite</li><li>Material Components</li><li>Gradle</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn" href="https://github.com/HaydnM17/calorie-tracker" rel="noopener">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
+              <span>View the repo ↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="carousel carousel-wk" data-strip>
+          <div class="car-view" tabindex="0" role="group" aria-label="Calorie Tracker screenshots, scrolls sideways">
+          <div class="car-track">
+            <div class="car-cell is-pending"><span>Calorie Tracker screenshots go here</span></div>
+          </div>
+          </div>
+          <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
+          <button class="car-btn car-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-r"/></svg></button>
+        </div>
+      </article>
+    </div>
+    </div>
+  </section>
+
+  <section class="sec" id="data">
+    <div class="approach" data-approach>
+      <h2 class="h2">Data and reporting</h2>
+      <article class="project project-wide">
+        <div>
+          <p class="kicker">Power BI · SQL Server</p>
+          <h3 class="h3">Contoso Sales and Profit Dashboard</h3>
+          <p class="blurb">A one-page Power BI report on Microsoft's Contoso Retail data warehouse, built to answer three questions from management: which products sell best and which are lagging, which products and sales channels make the most and least profit, and which periods were the most and least profitable. Cards show sales, profit, margin and units, and slicers for year, category and channel filter every chart on the page at once.</p>
+          <dl class="role-list">
+            <dt>Primary skills</dt>
+            <dd>
+              <ul>
+                <li>Data modeling in a star schema: a Sales fact table with Calendar, Channel and Product dimensions</li>
+                <li>DAX measures for sales, cost, profit, margin and units</li>
+                <li>Dashboard design and data visualization</li>
+                <li>Working with a SQL Server data warehouse</li>
+              </ul>
+            </dd>
+            <dt>Secondary skills</dt>
+            <dd>
+              <ul>
+                <li>Answering business questions with data</li>
+                <li>Laying out information so it reads at a glance</li>
+              </ul>
+            </dd>
+          </dl>
+          <ul class="chips">
+            <li>Power BI</li><li>DAX</li><li>SQL Server</li><li>Data warehousing</li><li>Star schema</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn" href="https://github.com/HaydnM17/contoso-power-bi-dashboard" rel="noopener">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
+              <span>View the repo ↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="carousel carousel-wide" data-strip>
+          <div class="car-view" tabindex="0" role="group" aria-label="Contoso dashboard screenshots, scrolls sideways">
+          <div class="car-track">
+            <div class="car-cell is-pending"><span>Power BI report screenshot goes here</span></div>
+          </div>
+          </div>
+          <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
+          <button class="car-btn car-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-r"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="games">
+    <div class="approach" data-approach>
+      <h2 class="h2">Games</h2>
+      <article class="project project-wide">
+        <div>
+          <p class="kicker">UWP · C#</p>
+          <h3 class="h3">Mario Cloud Coin Hunter</h3>
+          <p class="blurb">An endless coin collecting game for Windows. Mario flies around a sky level collecting coins, and each cleared wave brings new coins, another enemy and faster movement. Goombas walk in from the right, Koopas zig-zag in from wave three, a mushroom every fifth wave gives back a life, and the top five scores with player names are saved between sessions. After feedback on the first version, I refactored the high score and screen boundary logic out of the page and into a separate class library.</p>
+          <dl class="role-list">
+            <dt>Primary skills</dt>
+            <dd>
+              <ul>
+                <li>Object-oriented design in C#: every piece inherits from one GamePiece base class</li>
+                <li>Data structures: a sorted top five high score list using IComparable</li>
+                <li>Asynchronous file reading and writing</li>
+                <li>Windows apps with UWP and XAML</li>
+              </ul>
+            </dd>
+            <dt>Secondary skills</dt>
+            <dd>
+              <ul>
+                <li>Refactoring in response to feedback</li>
+                <li>Planning the class design with a UML class diagram</li>
+              </ul>
+            </dd>
+          </dl>
+          <ul class="chips">
+            <li>C#</li><li>UWP</li><li>XAML</li><li>.NET</li><li>Object-oriented design</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn" href="https://github.com/HaydnM17/mario-cloud-coin-hunter" rel="noopener">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
+              <span>View the repo ↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="carousel carousel-wide" data-strip>
+          <div class="car-view" tabindex="0" role="group" aria-label="Mario Cloud Coin Hunter screenshots, scrolls sideways">
+          <div class="car-track">
+            <div class="car-cell is-pending"><span>Gameplay screenshot goes here</span></div>
+            <button class="car-cell" type="button"><img src="assets/work/game-classes.png" loading="lazy" decoding="async" alt="Class diagram: MainPage uses GameLogic, GamePiece and HighScores. Coin, Goomba and Mushroom inherit from GamePiece, Koopa inherits from Goomba, and HighScores holds up to five HighScore objects."></button>
           </div>
           </div>
           <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
@@ -851,7 +1036,7 @@
 <div class="boot" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
-<script src="space-scene.js?v=45" defer></script>
-<script src="script.js?v=45" defer></script>
+<script src="space-scene.js?v=46" defer></script>
+<script src="script.js?v=46" defer></script>
 </body>
 </html>

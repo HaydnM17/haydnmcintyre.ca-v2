@@ -1147,6 +1147,7 @@ main[data-page="portfolio"] #websites { padding-top: 34vh; }
   color: var(--moss);
 }
 .role-list dd { margin: 12px 0 0; }
+.role-list dd + dt { margin-top: 22px; }
 .role-list ul {
   margin: 0; padding: 0; list-style: none;
   display: grid; gap: 8px;
@@ -1177,6 +1178,24 @@ main[data-page="portfolio"] #websites { padding-top: 34vh; }
    the entire line of pictures across the page, oversized and flush left. */
 .carousel { position: relative; --cw: min(430px, 33vw); --ratio: 3 / 2; --car-bg: #F4F5F7; }
 .carousel-wk { --cw: min(200px, 15vw); --ratio: 540 / 1200; --car-bg: #000; }
+/* Landscape captures (a dashboard, a game window, a diagram) shown whole on
+   white rather than cropped to the top like the page captures. Phones fall
+   back to the plain carousel widths in the media queries further down. */
+.carousel-wide { --cw: min(560px, 42vw); --ratio: 16 / 10; --car-bg: #FFFFFF; }
+.carousel-wide .car-cell img { width: 100%; height: 100%; object-fit: contain; }
+/* A slot waiting for its screenshot. Never clickable, so the lightbox never
+   opens on an empty cell. Remove the cell once the capture is in. */
+.car-cell.is-pending {
+  display: grid; place-items: center; padding: 24px; text-align: center;
+  pointer-events: none; cursor: default;
+  background: rgba(229, 180, 87, 0.06);
+  border: 1px dashed var(--brass);
+  color: var(--brass);
+  font: 500 11px/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+}
+/* One picture has nowhere to go: the script leaves a single-cell strip
+   alone, so its arrows would do nothing. */
+.carousel:has(.car-track > :only-child) .car-btn { display: none; }
 
 .car-view {
   overflow-x: auto;
