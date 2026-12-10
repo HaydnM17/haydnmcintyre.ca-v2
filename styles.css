@@ -1675,3 +1675,6 @@ html.booting .splash, html.booting .splash * { animation-play-state: running !im
 
 /* As the splash lifts, the page's own cover is dropped at once rather than faded under it. */
 html.splash-lifting .boot { opacity: 0 !important; transition: none !important; }
+
+/* The name and the badge are simply there when the page opens: no entrance animation. */
+.hero-title .mask > span, .hero-title .mask + .mask > span, .hero-kicker { animation: none !important; }
