@@ -1678,3 +1678,6 @@ html.splash-lifting .boot { opacity: 0 !important; transition: none !important; 
 
 /* The name and the badge are simply there when the page opens: no entrance animation. */
 .hero-title .mask > span, .hero-title .mask + .mask > span, .hero-kicker { animation: none !important; }
+
+/* About me: the writing is plain white, not dimmed until it reaches the middle of the screen. */
+#about .prose p, #about .prose p.is-lit { color: var(--chalk); }
