@@ -1665,3 +1665,10 @@ html.no-scene[data-page="home"]:has(.hero-split) .mark-fallback { top: 25vh; wid
 
 /* The boot state pauses every animation on the page; the splash's own bar and safety timer must keep running. */
 html.booting .splash, html.booting .splash * { animation-play-state: running !important; }
+
+/* Home: quick links from the work heading to each section of the Projects page. */
+.wf-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 2vh 0 0; }
+.wf-jump a { padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; font: 400 13px/1.2 var(--sans); color: var(--mist); text-decoration: none; transition: color 0.2s, border-color 0.2s, background 0.2s; }
+.wf-jump a:hover, .wf-jump a:focus-visible { color: var(--chalk); border-color: var(--brass); background: rgba(229, 180, 87, 0.06); }
+/* Wheel names wrap inside their own preview's width, so two narrow phone previews never overlap. */
+.wheel .pv-title, .wheel .pv-name { white-space: normal; text-align: center; }

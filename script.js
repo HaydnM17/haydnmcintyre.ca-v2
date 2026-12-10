@@ -760,6 +760,8 @@
     if (!view || !track || !prev || !next) return;
 
     var originals = Array.prototype.slice.call(track.children);
+    /* data-finite: each picture once, no copies, no drift; the arrows, a swipe or a drag move it. */
+    var finite = strip.hasAttribute("data-finite");
     /* One picture: nothing to drift or step through, but a click still
        opens it full size, like every other strip. */
     if (originals.length < 2) {
@@ -776,7 +778,7 @@
        whole set of pictures laid out to the left and to the right of the
        view. Two sets left a hole on the left every time the position wrapped
        back to the start, because nothing existed before the first cell. */
-    for (var copies = 0; copies < 2; copies++) {
+    for (var copies = 0; copies < (finite ? 0 : 2); copies++) {
       originals.forEach(function (cell) {
         var copy = cell.cloneNode(true);
         copy.setAttribute("aria-hidden", "true");
@@ -790,7 +792,7 @@
     var setWidth = 0;
     var measure = function () {
       /* distance from the first cell to its own clone: one whole set */
-      setWidth = cells[originals.length].offsetLeft - cells[0].offsetLeft;
+      setWidth = finite ? 0 : cells[originals.length].offsetLeft - cells[0].offsetLeft;
     };
 
     /* The drift keeps its own position because a fractional increment written
@@ -870,7 +872,7 @@
     };
 
     var sync = function () {
-      var should = !motionQuery.matches && !capture &&
+      var should = !finite && !motionQuery.matches && !capture &&
         !held.hover && !held.press && !held.hidden && !held.off &&
         !held.step && !held.away;
       if (should === running) return;
