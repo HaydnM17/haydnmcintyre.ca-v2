@@ -835,7 +835,7 @@
         cell.style.transformOrigin = (50 - t * 50).toFixed(1) + "% 50%";
         cell.style.transform = "scale(" + scale.toFixed(3) + ")";
         /* Dim with a filter, not opacity: a faded light preview is see-through, and the next section shows behind it. */
-        cell.style.filter = fade < 0.999 ? "brightness(" + fade.toFixed(3) + ")" : "";
+        cell.style.setProperty("--dim", (1 - fade).toFixed(3));
         cell.classList.toggle("is-focus", d < 0.14);
       });
     };
@@ -947,7 +947,7 @@
       normalise();
       if (motionQuery.matches) {
         cells.forEach(function (cell) {
-          cell.style.transform = ""; cell.style.opacity = ""; cell.style.filter = "";
+          cell.style.transform = ""; cell.style.opacity = ""; cell.style.removeProperty("--dim");
           cell.classList.add("is-focus");
         });
       } else {

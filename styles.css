@@ -112,9 +112,9 @@ html.js[data-page="portfolio"] main[data-page="portfolio"] { display: block; }
 
 /* ---- Fixed layers, bottom to top ------------------------------------- */
 .nebula {
-  position: fixed; inset: -20%; z-index: 0;
+  /* Sized from 100vh, not inset: a phone or tablet toolbar sliding away resizes an inset layer every frame, and this one was re-blurring each time. The blobs are soft radial gradients already, so the 70px blur is gone. */
+  position: fixed; left: -20%; top: -20vh; width: 140%; height: 140vh; z-index: 0;
   pointer-events: none;
-  filter: blur(70px);
   opacity: 0.85;
 }
 .nebula span {
@@ -145,6 +145,7 @@ space-scene {
   position: fixed; inset: 0; z-index: 1;
   pointer-events: none;
 }
+space-scene:not([inset]) { bottom: auto; height: 100vh; }
 
 /* Static brass mark: shown until the WebGL scene is up, and kept wherever it
    never will be. Sits about where the 3D mark hangs, high in the hero. The
@@ -1645,3 +1646,8 @@ html.no-scene[data-page="home"]:has(.hero-split) .mark-fallback { top: 25vh; wid
 
 /* 100vh measured by script.js. Unlike window.innerHeight it does not follow a phone or tablet toolbar sliding away. */
 #vh-probe { position: fixed; left: 0; top: 0; width: 1px; height: 100vh; visibility: hidden; pointer-events: none; }
+
+/* Wheel previews dim with a dark overlay whose opacity script.js sets, which composites cheaply; a filter on each moving cell re-rendered it every frame. */
+.wheel .frame-desk::after, .wheel .frame-phone::after { content: ""; position: absolute; inset: 0; z-index: 9; background: #070b0a; opacity: var(--dim, 0); pointer-events: none; }
+/* Touch devices: no backdrop blur. Re-blurring moving content behind buttons costs a tablet more than it looks like. */
+@media (pointer: coarse) { * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }

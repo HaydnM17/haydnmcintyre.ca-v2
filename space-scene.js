@@ -21,7 +21,7 @@
 (function () {
   // The 100vh probe in the page: it does not move when a browser toolbar slides away, unlike window.innerHeight.
   // Touch devices and narrow windows get a lighter scene: tablets stuttered under the full one. Same picture, fewer vertices and stars, one pixel per pixel.
-  var LITE = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth < 900;
+  var LITE = false;
   var STILL = /[?&]still\b/.test(location.search);
   function stableH() { var p = document.getElementById('vh-probe'); return (p && p.offsetHeight) || window.innerHeight; }
   if (window.customElements.get('space-scene')) return;
@@ -233,7 +233,7 @@
       this.appendChild(canvas);
       var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: STILL });
       renderer.setClearColor(0x000000, 0);
-      renderer.setPixelRatio(LITE ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       var scene = new THREE.Scene();
       scene.fog = new THREE.FogExp2(GROUND, 0.0056);
@@ -281,7 +281,7 @@
       // The inset copies get a coarser mesh: every vertex is moved by script
       // each frame, and there can be several of these running beside the page's own.
       function grid(y) {
-        var g = new THREE.PlaneGeometry(820, 460, inset || LITE ? 50 : 100, inset || LITE ? 28 : 56); g.rotateX(-Math.PI / 2);
+        var g = new THREE.PlaneGeometry(820, 460, inset ? 50 : 100, inset ? 28 : 56); g.rotateX(-Math.PI / 2);
         var m = new THREE.MeshStandardMaterial({ color: 0x0c332d, emissive: ELECTRIC, emissiveIntensity: 0.18, wireframe: true, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false, roughness: 0.7, metalness: 0.1 });
         var mesh = new THREE.Mesh(g, m); mesh.position.y = y; mesh.userData.base = Float32Array.from(g.attributes.position.array);
         scene.add(mesh); return mesh;
@@ -370,7 +370,7 @@
     _buildStars() {
       var THREE = this._THREE, scene = this._scene;
       if (this._stars) { scene.remove(this._stars); this._stars.geometry.dispose(); }
-      var n = Math.max(50, Math.round(num(this, 'stars', 2200) * (LITE ? 0.45 : 1)));
+      var n = Math.max(50, Math.round(num(this, 'stars', 2200)));
       var pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
       for (var i = 0; i < n; i++) {
         pos[i * 3] = (Math.random() - 0.5) * 360; pos[i * 3 + 1] = (Math.random() - 0.5) * 200; pos[i * 3 + 2] = this._z + 20 - Math.random() * SPAN;
@@ -506,7 +506,7 @@
 
       this._n = (this._n || 0) + 1;
 
-      if (!LITE || this._n % 2 === 0) {
+      if (true) {
 
         this._wave(this._floor, t, GAP_X, camZ);
 
