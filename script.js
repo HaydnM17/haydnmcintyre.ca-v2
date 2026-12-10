@@ -286,8 +286,18 @@
   var scene = doc.querySelector("space-scene:not([inset])");
   var fallback = doc.getElementById("mark-fallback");
   var booted = false;
+  /* While the splash screen is up the page stays in its boot state, with every entrance paused at its
+     first frame, so it all starts fresh the moment the splash lifts. */
+  var waitingSplash = false;
+  var splashHolds = function () {
+    var sp = doc.getElementById("splash");
+    if (!sp || sp.classList.contains("is-done")) return false;
+    if (!waitingSplash) { waitingSplash = true; win.addEventListener("splash-lifted", function () { boot(); }); }
+    return true;
+  };
   var boot = function () {
     if (booted) return;
+    if (splashHolds()) return;
     booted = true;
     win.clearTimeout(bootTimer);
     root.classList.remove("booting");
@@ -1446,6 +1456,7 @@
     if (gone) return;
     gone = true;
     splash.classList.add("is-done");
+    window.dispatchEvent(new Event("splash-lifted"));
     window.setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 900);
   };
   if (skip) { lift(); return; }

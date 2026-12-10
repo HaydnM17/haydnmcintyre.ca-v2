@@ -1661,3 +1661,6 @@ html.no-scene[data-page="home"]:has(.hero-split) .mark-fallback { top: 25vh; wid
 @keyframes splash-fill { to { transform: scaleX(1); } }
 @keyframes splash-safe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 @media (prefers-reduced-motion: reduce) { .splash { display: none; } }
+
+/* The boot state pauses every animation on the page; the splash's own bar and safety timer must keep running. */
+html.booting .splash, html.booting .splash * { animation-play-state: running !important; }
