@@ -291,7 +291,7 @@
   var waitingSplash = false;
   var splashHolds = function () {
     var sp = doc.getElementById("splash");
-    if (!sp || sp.classList.contains("is-done")) return false;
+    if (!sp || sp.style.display === "none") return false;
     if (!waitingSplash) { waitingSplash = true; win.addEventListener("splash-lifted", function () { boot(); }); }
     return true;
   };
@@ -1461,29 +1461,32 @@
     if (gone) return;
     gone = true;
     splash.classList.add("is-done");
-    window.dispatchEvent(new Event("splash-lifted"));
+    /* The page's own cover goes at once, so only the splash fades over the scene. The entrances
+       start when the fade has finished, so the fade and the name coming in never share frames. */
+    document.documentElement.classList.add("splash-lifting");
     splash.style.animation = "none";
     splash.style.pointerEvents = "none";
-    splash.style.transition = "opacity 0.7s ease";
+    splash.style.transition = "opacity 0.45s ease";
     void splash.offsetWidth;
     splash.style.opacity = "0";
     var removed = false;
     var remove = function () {
       if (removed) return;
       removed = true;
+      window.dispatchEvent(new Event("splash-lifted"));
       splash.style.display = "none";
       if (splash.parentNode) splash.parentNode.removeChild(splash);
     };
     splash.addEventListener("transitionend", remove);
-    window.setTimeout(remove, 800);
+    window.setTimeout(remove, 550);
   };
   if (skip) { lift(); return; }
   var minDone = false, loaded = document.readyState === "complete", sceneDone = false, smooth = false;
   var scene = document.querySelector("space-scene:not([inset])");
   var check = function () { if (minDone && loaded && sceneDone && smooth) lift(); };
   var sceneCheck = function () { if (!scene || scene.hasAttribute("ready") || scene.hasAttribute("failed")) { sceneDone = true; check(); } };
-  window.setTimeout(function () { minDone = true; check(); }, 2600);
-  window.setTimeout(lift, 6000);
+  window.setTimeout(function () { minDone = true; check(); }, 1200);
+  window.setTimeout(lift, 3500);
   if (!loaded) window.addEventListener("load", function () { loaded = true; check(); });
   if (scene) { scene.addEventListener("scene-ready", function () { sceneDone = true; check(); }); scene.addEventListener("scene-failed", function () { sceneDone = true; check(); }); }
   sceneCheck();
@@ -1493,7 +1496,7 @@
     if (gone) return;
     if (sceneDone && loaded) {
       if (last && t - last < 34) run += 1; else run = 0;
-      if (run >= 12) { smooth = true; check(); return; }
+      if (run >= 8) { smooth = true; check(); return; }
     }
     last = t;
     window.requestAnimationFrame(frame);

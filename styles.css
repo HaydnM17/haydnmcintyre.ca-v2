@@ -1657,7 +1657,7 @@ html.no-scene[data-page="home"]:has(.hero-split) .mark-fallback { top: 25vh; wid
 .splash.is-done { pointer-events: none; }
 .splash-mark { width: 76px; height: auto; color: var(--brass); fill: currentColor; }
 .splash-bar { width: 150px; height: 2px; background: rgba(236, 241, 236, 0.14); border-radius: 2px; overflow: hidden; }
-.splash-bar i { display: block; height: 100%; width: 100%; background: var(--brass); transform: scaleX(0); transform-origin: left; animation: splash-fill 2.6s cubic-bezier(0.22, 0.8, 0.3, 1) forwards; }
+.splash-bar i { display: block; height: 100%; width: 100%; background: var(--brass); transform: scaleX(0); transform-origin: left; animation: splash-fill 1.2s cubic-bezier(0.22, 0.8, 0.3, 1) forwards; }
 @keyframes splash-fill { to { transform: scaleX(1); } }
 @keyframes splash-safe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 /* The safety animation only ever ends the splash; once script.js has lifted it, nothing may bring it back. */
@@ -1672,3 +1672,6 @@ html.booting .splash, html.booting .splash * { animation-play-state: running !im
 .wf-jump button:hover, .wf-jump button:focus-visible { color: var(--chalk); border-color: var(--brass); background: rgba(229, 180, 87, 0.06); }
 /* Wheel names wrap inside their own preview's width, so two narrow phone previews never overlap. */
 .wheel .pv-title, .wheel .pv-name { white-space: normal; text-align: center; }
+
+/* As the splash lifts, the page's own cover is dropped at once rather than faded under it. */
+html.splash-lifting .boot { opacity: 0 !important; transition: none !important; }
