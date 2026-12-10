@@ -1684,3 +1684,6 @@ html.splash-lifting .boot { opacity: 0 !important; transition: none !important; 
 
 /* Nothing animates in when the page opens: the header, logo, name and intro are simply there. */
 .brand, .nav, .pf-intro, .hero-lede, .hero-ctas .btn, .hero-ann { animation: none !important; }
+
+/* The gold buttons no longer sweep a shine across themselves on a loop. */
+.sheen { animation: none !important; }

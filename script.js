@@ -415,6 +415,7 @@
   var PERSP = 1100;
   var raf = 0;
 
+  var skillsAt = null;
   var tick = function () {
     raf = 0;
     var vh = lvh();
@@ -427,6 +428,17 @@
     var gate = onHome
       ? (heroGate ? Math.max(1, vh * heroGate) : Math.max(1, hero.offsetHeight - vh))
       : 1000;
+    /* The camera must be through the mark before Skills reaches the screen. On a tall, narrow
+       screen (a tablet or phone held upright) the wheel section is short, so Skills arrives well before
+       0.85 of a screen of scroll: the gate is pulled in to finish with room to spare. */
+    if (onHome && heroGate && win.innerHeight > win.innerWidth) {
+      var nowMs = Date.now();
+      if (!skillsAt || nowMs - skillsAt.t > 500) {
+        var sk = doc.getElementById("skills");
+        skillsAt = { t: nowMs, top: sk ? sk.offsetTop : 0 };
+      }
+      if (skillsAt.top) gate = Math.max(vh * 0.3, Math.min(gate, (skillsAt.top - vh) * 0.7));
+    }
 
     /* Without a hero (the portfolio) the camera starts already past the mark,
        so that page gets the smaller one off to the side of its opening screen
