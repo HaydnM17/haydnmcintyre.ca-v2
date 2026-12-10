@@ -802,7 +802,21 @@
 
     var cells = Array.prototype.slice.call(track.children);
     var setWidth = 0;
+    /* A finite strip gets empty room after its last card, so the last card can be scrolled to the middle. */
+    var endPad = null;
+    if (finite) {
+      endPad = doc.createElement("span");
+      endPad.setAttribute("aria-hidden", "true");
+      endPad.style.cssText = "flex:0 0 auto;display:block;height:1px;width:0";
+      track.appendChild(endPad);
+    }
     var measure = function () {
+      if (endPad) {
+        var cs = win.getComputedStyle(view), ts = win.getComputedStyle(track);
+        var gap = parseFloat(ts.columnGap || ts.gap) || 0;
+        var last = cells[cells.length - 1];
+        endPad.style.width = Math.max(0, view.clientWidth / 2 - last.offsetWidth / 2 - gap - (parseFloat(cs.paddingRight) || 0)) + "px";
+      }
       /* distance from the first cell to its own clone: one whole set */
       setWidth = finite ? 0 : cells[originals.length].offsetLeft - cells[0].offsetLeft;
     };
