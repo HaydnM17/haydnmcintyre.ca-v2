@@ -1436,27 +1436,38 @@
 })();
 
 
-/* The splash screen. Held for at least 1.2 seconds, then lifted once the page and the scene have loaded, and never longer than 3.5 seconds. Skipped for a capture, reduced motion and a visit later in the same session. */
+/* The splash screen. It shows on every load. It is held for at least 2.6 seconds, then lifted only once the page and the scene have loaded and the browser has been running smoothly for a moment, so the load stutter happens behind it. Never longer than 6 seconds. Skipped for a capture and for reduced motion. */
 (function () {
   var splash = document.getElementById("splash");
   if (!splash) return;
   var skip = /[?&]still\b/.test(location.search) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  try { if (sessionStorage.getItem("splash-seen")) skip = true; sessionStorage.setItem("splash-seen", "1"); } catch (e) {}
   var gone = false;
   var lift = function () {
     if (gone) return;
     gone = true;
     splash.classList.add("is-done");
-    window.setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 800);
+    window.setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 900);
   };
   if (skip) { lift(); return; }
-  var minDone = false, loaded = document.readyState === "complete", sceneDone = false;
+  var minDone = false, loaded = document.readyState === "complete", sceneDone = false, smooth = false;
   var scene = document.querySelector("space-scene:not([inset])");
-  var check = function () { if (minDone && loaded && sceneDone) lift(); };
+  var check = function () { if (minDone && loaded && sceneDone && smooth) lift(); };
   var sceneCheck = function () { if (!scene || scene.hasAttribute("ready") || scene.hasAttribute("failed")) { sceneDone = true; check(); } };
-  window.setTimeout(function () { minDone = true; check(); }, 1200);
-  window.setTimeout(lift, 3500);
+  window.setTimeout(function () { minDone = true; check(); }, 2600);
+  window.setTimeout(lift, 6000);
   if (!loaded) window.addEventListener("load", function () { loaded = true; check(); });
   if (scene) { scene.addEventListener("scene-ready", function () { sceneDone = true; check(); }); scene.addEventListener("scene-failed", function () { sceneDone = true; check(); }); }
   sceneCheck();
+  /* Smooth: twelve frames in a row that each took under 34 ms, counted from when the scene is up. */
+  var last = 0, run = 0;
+  var frame = function (t) {
+    if (gone) return;
+    if (sceneDone && loaded) {
+      if (last && t - last < 34) run += 1; else run = 0;
+      if (run >= 12) { smooth = true; check(); return; }
+    }
+    last = t;
+    window.requestAnimationFrame(frame);
+  };
+  window.requestAnimationFrame(frame);
 })();
