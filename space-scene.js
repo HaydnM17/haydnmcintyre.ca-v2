@@ -19,6 +19,8 @@
    capture was taken in, which is what the side mark's clearances are measured
    against, since the copy in the capture is a share of that and not of the frame. */
 (function () {
+  // The 100vh probe in the page: it does not move when a browser toolbar slides away, unlike window.innerHeight.
+  function stableH() { var p = document.getElementById('vh-probe'); return (p && p.offsetHeight) || window.innerHeight; }
   if (window.customElements.get('space-scene')) return;
   var THREE_SRC = './vendor/three.module.min.js';
   var threeP = null;
@@ -291,7 +293,7 @@
         // An inset copy is the size of the frame it sits in; the page's own is
         // the window. A frame on the page that is not showing measures nothing,
         // and is left as it was until it can be measured.
-        var w = inset ? self.clientWidth : window.innerWidth, h = inset ? self.clientHeight : window.innerHeight;
+        var w = inset ? self.clientWidth : window.innerWidth, h = inset ? self.clientHeight : stableH();
         if (!(w > 0 && h > 0)) return;
         self._h = h;
         renderer.setSize(w, h, false);
@@ -324,7 +326,13 @@
         camera.updateProjectionMatrix();
       };
       this._frame();
-      window.addEventListener('resize', this._frame);
+      var lastW = window.innerWidth, lastH = stableH();
+      window.addEventListener('resize', function () {
+        // A toolbar sliding away resizes the window without changing 100vh; redrawing for it makes the canvas flicker.
+        var nw = window.innerWidth, nh = stableH();
+        if (nw === lastW && nh === lastH) return;
+        lastW = nw; lastH = nh; self._frame();
+      });
       if (inset && 'ResizeObserver' in window) new ResizeObserver(this._frame).observe(this);
       this._reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       document.addEventListener('visibilitychange', function () { document.hidden ? self._pause() : self._resume(); });

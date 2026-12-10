@@ -10,6 +10,22 @@
   var root = doc.documentElement;
   var win = window;
 
+  /* The browser toolbar on a phone or tablet slides away as you scroll, and window.innerHeight
+     follows it. Every scroll distance on this page is measured in screens, so a moving
+     innerHeight made the scene jump ahead and the previews snap back. #vh-probe is 100vh,
+     which does not move with the toolbar, so it is the screen height used throughout. A resize
+     that changes neither the width nor that height is only the toolbar, and is ignored. */
+  var vhProbe = doc.getElementById("vh-probe");
+  var lvh = function () { return (vhProbe && vhProbe.offsetHeight) || win.innerHeight; };
+  var resizeGate = function () {
+    var w = win.innerWidth, h = lvh();
+    return function () {
+      var nw = win.innerWidth, nh = lvh();
+      if (nw === w && nh === h) return false;
+      w = nw; h = nh; return true;
+    };
+  };
+
   var motionQuery = win.matchMedia("(prefers-reduced-motion: reduce)");
   /* Reduced motion pins every panel in place and skips the camera ride.
      ?still does the same on demand, so a headless capture can show every
@@ -135,8 +151,8 @@
        A panel taller than the screen has no middle to sit in, so it keeps
        the header clearance and starts at the top as before. */
     var h = panel ? panel.offsetHeight : 0;
-    var lead = h && h < win.innerHeight
-      ? Math.max(HEAD_CLEAR, (win.innerHeight - h) / 2)
+    var lead = h && h < lvh()
+      ? Math.max(HEAD_CLEAR, (lvh() - h) / 2)
       : HEAD_CLEAR;
 
     return Math.max(0, top - lead);
@@ -242,7 +258,7 @@
   };
   var syncCurrent = function () {
     if (current === "portfolio") setCurrent("portfolio");
-    else setCurrent(win.scrollY < win.innerHeight * 0.6 ? "top" : "");
+    else setCurrent(win.scrollY < lvh() * 0.6 ? "top" : "");
   };
   if (navLinks.length && "IntersectionObserver" in win) {
     var spy = new win.IntersectionObserver(function (entries) {
@@ -391,7 +407,7 @@
 
   var tick = function () {
     raf = 0;
-    var vh = win.innerHeight;
+    var vh = lvh();
     var y = win.scrollY;
     var onHome = current === "home" && hero;
     /* A hero with data-gate (the split one on the job portfolio) is no taller
@@ -511,7 +527,8 @@
     if (!raf) raf = win.requestAnimationFrame(tick);
   };
   win.addEventListener("scroll", kick, { passive: true });
-  win.addEventListener("resize", kick);
+  var gateKick = resizeGate();
+  win.addEventListener("resize", function () { if (gateKick()) kick(); });
   win.addEventListener("load", kick);
   if (typeof motionQuery.addEventListener === "function") {
     motionQuery.addEventListener("change", function (e) { still = e.matches; kick(); onStillChange.forEach(function (fn) { fn(); }); });
@@ -617,7 +634,7 @@
       reveal(up, beyond(list, y, -1) === null);
       /* On the split hero the work wheel runs along the foot of the opening
          screen, right where this arrow sits, so it waits until you scroll. */
-      var overWheel = current === "home" && splitHero && y < win.innerHeight * 0.4;
+      var overWheel = current === "home" && splitHero && y < lvh() * 0.4;
       reveal(down, overWheel || y >= maxScroll() - EPS || beyond(list, y, 1) === null);
     };
     var splitHero = doc.querySelector(".hero-split");
@@ -938,7 +955,8 @@
       }
       sync();
     };
-    win.addEventListener("resize", function () { win.setTimeout(settle, 120); }, { passive: true });
+    var gateSettle = resizeGate();
+    win.addEventListener("resize", function () { if (gateSettle()) win.setTimeout(settle, 120); }, { passive: true });
     if (typeof motionQuery.addEventListener === "function") {
       motionQuery.addEventListener("change", settle);
     }
@@ -1228,7 +1246,9 @@
     }
     onPageShown.push(resyncAll);
     var resizeTimer;
+    var gateResync = resizeGate();
     win.addEventListener("resize", function () {
+      if (!gateResync()) return;
       win.clearTimeout(resizeTimer);
       resizeTimer = win.setTimeout(resyncAll, 250);
     }, { passive: true });

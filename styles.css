@@ -1642,3 +1642,6 @@ html.no-scene[data-page="home"]:has(.hero-split) .mark-fallback { top: 25vh; wid
 .ico-link svg { flex: 0 0 auto; color: var(--brass); }
 .mobile-nav a.mnav-social { display: flex; align-items: center; gap: 12px; }
 .mobile-nav a.mnav-social svg { flex: 0 0 auto; }
+
+/* 100vh measured by script.js. Unlike window.innerHeight it does not follow a phone or tablet toolbar sliding away. */
+#vh-probe { position: fixed; left: 0; top: 0; width: 1px; height: 100vh; visibility: hidden; pointer-events: none; }
