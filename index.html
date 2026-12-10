@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Hanken+Grotesk:wght@300..500&display=swap">
-<link rel="stylesheet" href="styles.css?v=77">
+<link rel="stylesheet" href="styles.css?v=78">
 <script>document.documentElement.className += " js booting";document.documentElement.setAttribute("data-page", /^\/portfolio\/?$/.test(location.pathname) || /[?&]p=portfolio\b/.test(location.search) ? "portfolio" : "home");</script>
 <!-- Structured data: the person and the site. No email and no phone in here
      on purpose, the address is assembled at runtime in script.js so scrapers
@@ -184,13 +184,13 @@
       </div>
       <a class="btn" href="/portfolio" data-go="portfolio">See all projects →</a>
     </div>
-    <nav class="wf-jump" aria-label="Jump to a kind of project">
-      <a href="/portfolio#web-app" data-go="portfolio:web-app">Web applications</a>
-      <a href="/portfolio#mobile" data-go="portfolio:mobile">Mobile apps</a>
-      <a href="/portfolio#data" data-go="portfolio:data">Data and reporting</a>
-      <a href="/portfolio#games" data-go="portfolio:games">Games</a>
-      <a href="/portfolio#websites" data-go="portfolio:websites">Websites</a>
-    </nav>
+    <div class="wf-jump" role="group" aria-label="Move the wheel to a kind of project">
+      <button type="button" data-wheel-to="web-app">Web applications</button>
+      <button type="button" data-wheel-to="mobile">Mobile apps</button>
+      <button type="button" data-wheel-to="data">Data and reporting</button>
+      <button type="button" data-wheel-to="games">Games</button>
+      <button type="button" data-wheel-to="websites">Websites</button>
+    </div>
     <div class="carousel wheel" data-strip data-flat data-finite>
       <div class="car-view" tabindex="0" role="group" aria-label="My projects, scrolls sideways">
       <div class="car-track">
@@ -1045,6 +1045,6 @@
 <div class="grain" aria-hidden="true"></div>
 
 <script src="space-scene.js?v=52" defer></script>
-<script src="script.js?v=78" defer></script>
+<script src="script.js?v=79" defer></script>
 </body>
 </html>

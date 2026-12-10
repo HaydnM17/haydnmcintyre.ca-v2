@@ -1500,3 +1500,21 @@
   };
   window.requestAnimationFrame(frame);
 })();
+
+/* Home: the buttons above the wheel slide it to the first project of their kind. Each wheel card
+   links to its section, and the first card of each kind links to the section itself. */
+(function () {
+  var wheel = document.querySelector(".carousel.wheel");
+  if (!wheel) return;
+  var view = wheel.querySelector(".car-view");
+  document.querySelectorAll("[data-wheel-to]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-wheel-to");
+      var cell = wheel.querySelector('.wheel-cell[href="/portfolio#' + id + '"]');
+      if (!cell || !view) return;
+      var pad = parseFloat(window.getComputedStyle(view).paddingLeft) || 0;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      view.scrollTo({ left: Math.max(0, cell.offsetLeft - pad), behavior: reduce ? "auto" : "smooth" });
+    });
+  });
+})();
