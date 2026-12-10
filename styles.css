@@ -1653,13 +1653,14 @@ html.no-scene[data-page="home"]:has(.hero-split) .mark-fallback { top: 25vh; wid
 @media (pointer: coarse) { * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }
 
 /* Splash: covers the page for a moment while the scene and images load, so the stutter is not seen. script.js removes it; the animation below removes it anyway if the script never does. */
-.splash { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; z-index: 9999; display: grid; place-content: center; justify-items: center; gap: 26px; background: var(--ground, #0b0f0e); transition: opacity 0.7s ease, visibility 0.7s; animation: splash-safe 0.01s 8s forwards; }
-.splash.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.splash { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; z-index: 9999; display: grid; place-content: center; justify-items: center; gap: 26px; background: var(--ground, #0b0f0e); animation: splash-safe 0.01s 8s forwards; }
+.splash.is-done { pointer-events: none; }
 .splash-mark { width: 76px; height: auto; color: var(--brass); fill: currentColor; }
 .splash-bar { width: 150px; height: 2px; background: rgba(236, 241, 236, 0.14); border-radius: 2px; overflow: hidden; }
 .splash-bar i { display: block; height: 100%; width: 100%; background: var(--brass); transform: scaleX(0); transform-origin: left; animation: splash-fill 2.6s cubic-bezier(0.22, 0.8, 0.3, 1) forwards; }
 @keyframes splash-fill { to { transform: scaleX(1); } }
 @keyframes splash-safe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+/* The safety animation only ever ends the splash; once script.js has lifted it, nothing may bring it back. */
 @media (prefers-reduced-motion: reduce) { .splash { display: none; } }
 
 /* The boot state pauses every animation on the page; the splash's own bar and safety timer must keep running. */

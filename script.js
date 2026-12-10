@@ -1452,12 +1452,28 @@
   if (!splash) return;
   var skip = /[?&]still\b/.test(location.search) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var gone = false;
+  /* One fade, written inline so nothing else can change it: the backup animation is cancelled, the
+     opacity is held at 0, and the moment the fade ends the splash is hidden and taken out of the page.
+     The class is only a marker that it has lifted. */
   var lift = function () {
     if (gone) return;
     gone = true;
     splash.classList.add("is-done");
     window.dispatchEvent(new Event("splash-lifted"));
-    window.setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 900);
+    splash.style.animation = "none";
+    splash.style.pointerEvents = "none";
+    splash.style.transition = "opacity 0.7s ease";
+    void splash.offsetWidth;
+    splash.style.opacity = "0";
+    var removed = false;
+    var remove = function () {
+      if (removed) return;
+      removed = true;
+      splash.style.display = "none";
+      if (splash.parentNode) splash.parentNode.removeChild(splash);
+    };
+    splash.addEventListener("transitionend", remove);
+    window.setTimeout(remove, 800);
   };
   if (skip) { lift(); return; }
   var minDone = false, loaded = document.readyState === "complete", sceneDone = false, smooth = false;
