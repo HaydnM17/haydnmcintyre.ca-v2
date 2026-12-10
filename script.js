@@ -1529,7 +1529,12 @@
     if (id === "web-app") return 0;
     var cell = wheel.querySelector(".wheel-cell[href=\"/portfolio#" + id + "\"]");
     if (!cell) return null;
-    return Math.max(0, cell.offsetLeft + cell.offsetWidth / 2 - view.clientWidth / 2);
+    var left = Math.max(0, cell.offsetLeft + cell.offsetWidth / 2 - view.clientWidth / 2);
+    /* Never scroll so far that Movement Unlimited, the first card, is cut off at the left edge: on a
+       narrow screen the wheel starts at the very beginning instead of centring this card. */
+    var first = wheel.querySelector(".wheel-cell");
+    if (first && id !== "web-app") left = Math.min(left, Math.max(0, first.offsetLeft - 12));
+    return left;
   };
   document.querySelectorAll("[data-wheel-to]").forEach(function (btn) {
     btn.addEventListener("click", function () {
