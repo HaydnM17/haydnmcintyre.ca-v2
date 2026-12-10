@@ -615,6 +615,10 @@
         /* The work wheel is the bottom half of the opening screen, so it is not a stop of its own: up from Skills goes to the very top. */
         if (sec.id === "portfolio" && sec.classList.contains("work-first")) return;
         out.push(Math.min(anchorTop(sec), max));
+        /* On the Projects page every project is a stop, not just every section. */
+        Array.prototype.forEach.call(sec.querySelectorAll(":scope > .sec-more"), function (more) {
+          out.push(Math.min(anchorTop(more), max));
+        });
       });
       return out;
     };
