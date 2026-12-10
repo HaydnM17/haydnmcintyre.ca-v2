@@ -21,6 +21,7 @@
 (function () {
   // The 100vh probe in the page: it does not move when a browser toolbar slides away, unlike window.innerHeight.
   // Touch devices and narrow windows get a lighter scene: tablets stuttered under the full one. Same picture, fewer vertices and stars, one pixel per pixel.
+  var LITE_TOUCH = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   var LITE = false;
   var STILL = /[?&]still\b/.test(location.search);
   function stableH() { var p = document.getElementById('vh-probe'); return (p && p.offsetHeight) || window.innerHeight; }
@@ -106,6 +107,8 @@
       this._started = true;
       // Same signal as a machine with no WebGL, so script.js and the stylesheet
       // need to know nothing about why the scene is not coming.
+      // Phones and tablets get the still mark: the live scene stuttered on them and flickered when it took over. Add ?3d to the address to see it anyway.
+      if (LITE_TOUCH && !/[?&]3d\b/.test(location.search)) { this._down('space-scene: still mark on touch devices', null, true); return; }
       if (tooExpensive()) { this._down('space-scene: skipped, data saver or a very slow connection', null, this._inset); return; }
       if (this._inset) { this._watchInset(); return; }
       var self = this;
