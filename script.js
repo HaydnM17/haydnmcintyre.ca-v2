@@ -1501,20 +1501,35 @@
   window.requestAnimationFrame(frame);
 })();
 
-/* Home: the buttons above the wheel slide it to the first project of their kind. Each wheel card
-   links to its section, and the first card of each kind links to the section itself. */
+/* Home: the buttons above the wheel slide it to the first project of their kind, centred, except
+   Web applications, which goes back to the start so Movement Unlimited sits on the left. The wheel
+   opens centred on Workout Tracker, so Movement Unlimited shows to its left from the first moment. */
 (function () {
   var wheel = document.querySelector(".carousel.wheel");
   if (!wheel) return;
   var view = wheel.querySelector(".car-view");
+  if (!view) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var leftFor = function (id) {
+    if (id === "web-app") return 0;
+    var cell = wheel.querySelector(".wheel-cell[href=\"/portfolio#" + id + "\"]");
+    if (!cell) return null;
+    return Math.max(0, cell.offsetLeft + cell.offsetWidth / 2 - view.clientWidth / 2);
+  };
   document.querySelectorAll("[data-wheel-to]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-wheel-to");
-      var cell = wheel.querySelector('.wheel-cell[href="/portfolio#' + id + '"]');
-      if (!cell || !view) return;
-      var pad = parseFloat(window.getComputedStyle(view).paddingLeft) || 0;
-      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      view.scrollTo({ left: Math.max(0, cell.offsetLeft - pad), behavior: reduce ? "auto" : "smooth" });
+      var left = leftFor(btn.getAttribute("data-wheel-to"));
+      if (left !== null) view.scrollTo({ left: left, behavior: reduce ? "auto" : "smooth" });
     });
   });
+  var touched = false;
+  ["pointerdown", "wheel", "keydown"].forEach(function (ev) { view.addEventListener(ev, function () { touched = true; }, { passive: true }); });
+  var open = function () {
+    if (touched) return;
+    var left = leftFor("mobile");
+    if (left !== null) view.scrollLeft = left;
+  };
+  open();
+  window.addEventListener("load", open);
+  window.addEventListener("splash-lifted", open);
 })();
