@@ -1681,3 +1681,6 @@ html.splash-lifting .boot { opacity: 0 !important; transition: none !important; 
 
 /* About me: the writing is plain white, not dimmed until it reaches the middle of the screen. */
 #about .prose p, #about .prose p.is-lit { color: var(--chalk); }
+
+/* Nothing animates in when the page opens: the header, logo, name and intro are simply there. */
+.brand, .nav, .pf-intro, .hero-lede, .hero-ctas .btn, .hero-ann { animation: none !important; }
