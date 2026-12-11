@@ -21,3 +21,4 @@ desktop.ini
 # Headless capture harnesses, made and deleted by the screenshot recipe
 _cap*.html
 _mob-*.html
+_cap-*

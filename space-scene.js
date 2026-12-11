@@ -453,7 +453,7 @@
       // Full turns that linger facing front and whip through the back; the spin winds down
       // and freezes before the square-up begins, so the fly-through target is always stable.
       var spinGate = 1 - smooth(Math.min(1, e / 0.5));
-      this._phi = (this._phi || 0) + dt * sway * 0.16 * spinGate;
+      this._phi = (this._phi || 0) + (halted ? 0 : dt) * sway * 0.16 * spinGate;
       var turn = turnOf(this._phi);
       if (e > 0.5) { if (this._front == null) this._front = Math.round(turn / (Math.PI * 2)) * Math.PI * 2; } else this._front = null;
       var sq = smooth(Math.max(0, (e - 0.5) / 0.5));
@@ -484,7 +484,7 @@
           this._aMat.opacity = ak;
           this._aHaloMat.opacity = 0.2 * gk * ak;
           this._aGlowMat.opacity = 0.5 * gk * ak;
-          this._aPhi = (this._aPhi || 0) + dt * sway * 0.11;
+          this._aPhi = (this._aPhi || 0) + (halted ? 0 : dt) * sway * 0.11;
           var dist = A_D - (1 - ar) * A_PASS, near = dist / A_D;
           aside.scale.setScalar(this._aScale);
           aside.position.set(GAP_X + this._aHalfW * this._aXf, this._aHalfH * (A_Y + (1 - ar) * A_RISE + 0.045 * Math.sin(t * 0.55)) * near, camZ - dist);
