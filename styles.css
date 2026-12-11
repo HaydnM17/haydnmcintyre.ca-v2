@@ -1752,5 +1752,5 @@ html:not(.js) .motion-toggle { display: none; }
 
 /* A faint dark edge on all page text, so light text stays readable where the
    brass mark or a glow passes behind it. Kept off filled buttons. */
-body { text-shadow: 0 1px 2px rgba(6, 12, 10, 0.55), 0 0 1px rgba(6, 12, 10, 0.6); }
+body { text-shadow: 0 0 1px rgba(6, 12, 10, 0.95), 0 0 2px rgba(6, 12, 10, 0.75), 0 1px 4px rgba(6, 12, 10, 0.55); }
 .btn-gold, .btn-brass, input, textarea, select, .skip-link { text-shadow: none; }
