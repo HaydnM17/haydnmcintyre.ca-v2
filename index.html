@@ -26,7 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Hanken+Grotesk:wght@300..500&display=swap">
-<link rel="stylesheet" href="styles.css?v=84">
+<link rel="stylesheet" href="styles.css?v=85">
+<noscript><style>.boot,.splash,.jump,.motion-toggle,.menu-toggle{display:none!important}main#portfolio-page{display:none!important}</style></noscript>
 <script>document.documentElement.className += " js booting";document.documentElement.setAttribute("data-page", /^\/portfolio\/?$/.test(location.pathname) || /[?&]p=portfolio\b/.test(location.search) ? "portfolio" : "home");</script>
 <!-- Structured data: the person and the site. No email and no phone in here
      on purpose, the address is assembled at runtime in script.js so scrapers
@@ -87,6 +88,8 @@
   <symbol id="i-globe" viewBox="0 0 16 16">
     <g fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.9" ry="6.4"/><path d="M1.9 5.8h12.2M1.9 10.2h12.2"/></g>
   </symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path fill="currentColor" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path fill="currentColor" d="M4 2l10 6-10 6z"/></symbol>
   <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <!-- The section jump head: wide, shallow, two strokes and no shaft, so it
@@ -126,11 +129,16 @@
     </div>
     <a href="/#skills" data-go="home:skills">Skills</a>
     <a href="/#about" data-go="home:about">About</a>
-    <a href="/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="/resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF), opens in a new tab">Resume</a>
     <a href="/#contact" data-go="home:contact">Contact</a>
     <a class="nav-ico" href="https://github.com/HaydnM17" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-github"/></svg></a>
     <a class="nav-ico" href="https://www.linkedin.com/in/haydn-mcintyre-17a198346/" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a>
   </nav>
+  <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pause motion">
+    <svg class="mt-pause" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>
+    <svg class="mt-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
+    <span class="mt-tip" id="motion-tip" aria-hidden="true">Pause motion</span>
+  </button>
   <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
     <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
     <span class="sr">Menu</span>
@@ -148,7 +156,7 @@
   <a class="sub" href="/portfolio#websites" data-go="portfolio:websites">Websites</a>
   <a href="/#skills" data-go="home:skills">Skills</a>
   <a href="/#about" data-go="home:about">About</a>
-  <a href="/resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a href="/resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF), opens in a new tab">Resume</a>
   <a href="/#contact" data-go="home:contact">Contact</a>
   <a class="mnav-social" href="https://github.com/HaydnM17" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>GitHub</span></a>
   <a class="mnav-social" href="https://www.linkedin.com/in/haydn-mcintyre-17a198346/" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a>
@@ -167,7 +175,7 @@
     <div class="hero-stick">
       <div class="hero-vignette" aria-hidden="true"></div>
       <div class="hero-body">
-        <h1 class="hero-title" id="hero-title">
+        <h1 class="hero-title" id="hero-title" tabindex="-1">
           <span class="mask"><span data-settle>Haydn</span></span>
           <span class="mask"><span data-settle>McIntyre</span></span>
         </h1>
@@ -182,7 +190,7 @@
         <p class="kicker">Projects</p>
         <h2 class="wf-title">My work</h2>
       </div>
-      <a class="btn" href="/portfolio" data-go="portfolio">See all projects →</a>
+      <a class="btn" href="/portfolio" data-go="portfolio">See all projects <span aria-hidden="true">→</span></a>
     </div>
     <div class="wf-jump" role="group" aria-label="Move the wheel to a kind of project">
       <button type="button" data-wheel-to="web-app">Web applications</button>
@@ -194,8 +202,8 @@
     <div class="carousel wheel" data-strip data-flat data-finite>
       <div class="car-view" tabindex="0" role="group" aria-label="My projects, scrolls sideways">
       <div class="car-track">
-        <a class="preview wheel-cell" href="/portfolio#web-app" data-go="portfolio:web-app">
-          <div class="pv-stage pv-app">
+        <a class="preview wheel-cell" aria-label="Movement Unlimited, web application" href="/portfolio#web-app" data-go="portfolio:web-app">
+          <div aria-hidden="true" class="pv-stage pv-app">
             <div class="frame-desk light" data-reel>
               <div class="bar" aria-hidden="true"><i></i><i></i><i></i><b>Movement Unlimited</b></div>
               <span class="screen">
@@ -218,8 +226,8 @@
           <p class="pv-title">Web application</p>
           <p class="pv-name">Movement Unlimited</p>
         </a>
-        <a class="preview wheel-cell" href="/portfolio#mobile" data-go="portfolio:mobile">
-          <div class="pv-stage pv-mob">
+        <a class="preview wheel-cell" aria-label="Workout Tracker, mobile app" href="/portfolio#mobile" data-go="portfolio:mobile">
+          <div aria-hidden="true" class="pv-stage pv-mob">
             <div class="frame-phone" data-reel>
               <span class="screen">
                 <span class="reel-slide is-live"><img decoding="async" class="reel-page" src="assets/work/wk-01-home.webp" alt="Workout Tracker home screen." loading="lazy" width="540" height="1200"></span>
@@ -241,8 +249,8 @@
           <p class="pv-title">Mobile app</p>
           <p class="pv-name">Workout Tracker</p>
         </a>
-        <a class="preview wheel-cell" href="/portfolio#calorie-tracker" data-go="portfolio:calorie-tracker">
-          <div class="pv-stage pv-mob">
+        <a class="preview wheel-cell" aria-label="Calorie Tracker, mobile app" href="/portfolio#calorie-tracker" data-go="portfolio:calorie-tracker">
+          <div aria-hidden="true" class="pv-stage pv-mob">
             <div class="frame-phone" data-reel>
               <span class="screen">
                 <span class="reel-slide is-live"><img decoding="async" class="reel-page" src="assets/work/ct-01-day.jpg" alt="A day in Calorie Tracker: 750 of a 2,000 calorie goal, with each entry ready to edit, copy or delete." loading="lazy" width="540" height="1200"></span>
@@ -255,8 +263,8 @@
           <p class="pv-title">Mobile app</p>
           <p class="pv-name">Calorie Tracker</p>
         </a>
-        <a class="preview wheel-cell" href="/portfolio#neon-runner" data-go="portfolio:neon-runner">
-          <div class="pv-stage pv-mob">
+        <a class="preview wheel-cell" aria-label="Neon Runner, mobile game" href="/portfolio#neon-runner" data-go="portfolio:neon-runner">
+          <div aria-hidden="true" class="pv-stage pv-mob">
             <div class="frame-phone" data-reel>
               <span class="screen">
                 <span class="reel-slide is-live"><img decoding="async" class="reel-page" src="assets/work/neon-runner-01.jpg" alt="The Neon Runner splash screen with the game logo and a loading bar." loading="lazy" width="540" height="1200"></span>
@@ -269,8 +277,8 @@
           <p class="pv-title">Mobile game</p>
           <p class="pv-name">Neon Runner</p>
         </a>
-        <a class="preview wheel-cell" href="/portfolio#data" data-go="portfolio:data">
-          <div class="pv-stage pv-app">
+        <a class="preview wheel-cell" aria-label="Contoso Dashboard, data and reporting" href="/portfolio#data" data-go="portfolio:data">
+          <div aria-hidden="true" class="pv-stage pv-app">
             <div class="frame-desk light">
               <div class="bar" aria-hidden="true"><i></i><i></i><i></i><b>Power BI</b></div>
               <span class="screen"><img decoding="async" class="pv-fit pv-cover" src="assets/work/contoso-report.jpg" alt="The Contoso sales and profit report in Power BI." loading="lazy" width="1310" height="806"></span>
@@ -279,8 +287,8 @@
           <p class="pv-title">Data and reporting</p>
           <p class="pv-name">Contoso Dashboard</p>
         </a>
-        <a class="preview wheel-cell" href="/portfolio#games" data-go="portfolio:games">
-          <div class="pv-stage pv-app">
+        <a class="preview wheel-cell" aria-label="Mario Cloud Coin Hunter, game" href="/portfolio#games" data-go="portfolio:games">
+          <div aria-hidden="true" class="pv-stage pv-app">
             <div class="frame-desk light pv-white" data-reel>
               <div class="bar" aria-hidden="true"><i></i><i></i><i></i><b>Mario Cloud Coin Hunter</b></div>
               <span class="screen">
@@ -291,8 +299,8 @@
           <p class="pv-title">Game</p>
           <p class="pv-name">Mario Cloud Coin Hunter</p>
         </a>
-        <a class="preview wheel-cell" href="/portfolio#websites" data-go="portfolio:websites">
-          <div class="pv-stage pv-web">
+        <a class="preview wheel-cell" aria-label="haydnmcintyre.ca, website" href="/portfolio#websites" data-go="portfolio:websites">
+          <div aria-hidden="true" class="pv-stage pv-web">
             <div class="frame-desk" data-reel>
               <div class="bar" aria-hidden="true"><i></i><i></i><i></i><b>haydnmcintyre.ca</b></div>
               <span class="screen">
@@ -314,22 +322,22 @@
           <p class="pv-title">Website</p>
           <p class="pv-name">haydnmcintyre.ca</p>
         </a>
-        <a class="preview wheel-cell" href="/portfolio#sample-coffee" data-go="portfolio:sample-coffee">
-          <div class="pv-stage pv-web">
+        <a class="preview wheel-cell" aria-label="Coffee Shop, website mock-up" href="/portfolio#sample-coffee" data-go="portfolio:sample-coffee">
+          <div aria-hidden="true" class="pv-stage pv-web">
             <div class="frame-desk" data-reel>
               <div class="bar" aria-hidden="true"><i></i><i></i><i></i><b>Mock-up</b></div>
               <span class="screen">
                 <span class="reel-slide is-live reel-over">
-                  <img decoding="async" class="reel-head" src="assets/work/head-cc-desk.jpg" alt="" loading="lazy" width="760" height="46">
-                  <img decoding="async" class="reel-page" src="assets/work/reel-cc-desk.jpg" alt="Scrolling through the coffee shop mock-up: the espresso pour and opening hours, the menu board, the room, the Sunday run club, the reviews and the find us details." loading="lazy" width="760" height="4864">
+                  <img decoding="async" class="reel-head" src="assets/work/head-cc-desk.jpg?v=2" alt="" loading="lazy" width="760" height="46">
+                  <img decoding="async" class="reel-page" src="assets/work/reel-cc-desk.jpg?v=2" alt="Scrolling through the coffee shop mock-up: the espresso pour and opening hours, the menu board, the room, the Sunday run club, the reviews and the find us details." loading="lazy" width="760" height="5079">
                 </span>
               </span>
             </div>
             <div class="frame-phone" data-reel>
               <span class="screen">
                 <span class="reel-slide is-live reel-over">
-                  <img decoding="async" class="reel-head" src="assets/work/head-cc-mob.jpg" alt="" loading="lazy" width="390" height="76">
-                  <img decoding="async" class="reel-page" src="assets/work/reel-cc-mob.jpg" alt="Scrolling through the coffee shop mock-up on a phone: the espresso pour and opening hours, the menu board, the room, the run club, the reviews and the find us details." loading="lazy" width="390" height="8254">
+                  <img decoding="async" class="reel-head" src="assets/work/head-cc-mob.jpg?v=2" alt="" loading="lazy" width="390" height="76">
+                  <img decoding="async" class="reel-page" src="assets/work/reel-cc-mob.jpg?v=2" alt="Scrolling through the coffee shop mock-up on a phone: the espresso pour and opening hours, the menu board, the room, the run club, the reviews and the find us details." loading="lazy" width="390" height="8832">
                 </span>
               </span>
             </div>
@@ -337,22 +345,22 @@
           <p class="pv-title">Website mock-up</p>
           <p class="pv-name">Coffee Shop</p>
         </a>
-        <a class="preview wheel-cell" href="/portfolio#sample-nails" data-go="portfolio:sample-nails">
-          <div class="pv-stage pv-web">
+        <a class="preview wheel-cell" aria-label="Nail Studio, website mock-up" href="/portfolio#sample-nails" data-go="portfolio:sample-nails">
+          <div aria-hidden="true" class="pv-stage pv-web">
             <div class="frame-desk" data-reel>
               <div class="bar" aria-hidden="true"><i></i><i></i><i></i><b>Mock-up</b></div>
               <span class="screen">
                 <span class="reel-slide is-live reel-over">
-                  <img decoding="async" class="reel-head" src="assets/work/head-ll-desk.jpg" alt="" loading="lazy" width="760" height="46">
-                  <img decoding="async" class="reel-page" src="assets/work/reel-ll-desk.jpg" alt="Scrolling through the nail studio mock-up: the studio name and sample sets, the services list, the work gallery, the reviews, the hours and the booking form." loading="lazy" width="760" height="6350">
+                  <img decoding="async" class="reel-head" src="assets/work/head-ll-desk.jpg?v=2" alt="" loading="lazy" width="760" height="46">
+                  <img decoding="async" class="reel-page" src="assets/work/reel-ll-desk.jpg?v=2" alt="Scrolling through the nail studio mock-up: the studio name and sample sets, the services list, the work gallery, the reviews, the hours and the booking form." loading="lazy" width="760" height="6828">
                 </span>
               </span>
             </div>
             <div class="frame-phone" data-reel>
               <span class="screen">
                 <span class="reel-slide is-live reel-over">
-                  <img decoding="async" class="reel-head" src="assets/work/head-ll-mob.jpg" alt="" loading="lazy" width="390" height="76">
-                  <img decoding="async" class="reel-page" src="assets/work/reel-ll-mob.jpg" alt="Scrolling through the nail studio mock-up on a phone: the studio name and sample sets, the services list, the work gallery, the reviews, the hours and the booking form." loading="lazy" width="390" height="8795">
+                  <img decoding="async" class="reel-head" src="assets/work/head-ll-mob.jpg?v=2" alt="" loading="lazy" width="390" height="76">
+                  <img decoding="async" class="reel-page" src="assets/work/reel-ll-mob.jpg?v=2" alt="Scrolling through the nail studio mock-up on a phone: the studio name and sample sets, the services list, the work gallery, the reviews, the hours and the booking form." loading="lazy" width="390" height="8968">
                 </span>
               </span>
             </div>
@@ -360,22 +368,22 @@
           <p class="pv-title">Website mock-up</p>
           <p class="pv-name">Nail Studio</p>
         </a>
-        <a class="preview wheel-cell" href="/portfolio#sample-massage" data-go="portfolio:sample-massage">
-          <div class="pv-stage pv-web">
+        <a class="preview wheel-cell" aria-label="Massage Clinic, website mock-up" href="/portfolio#sample-massage" data-go="portfolio:sample-massage">
+          <div aria-hidden="true" class="pv-stage pv-web">
             <div class="frame-desk" data-reel>
               <div class="bar" aria-hidden="true"><i></i><i></i><i></i><b>Mock-up</b></div>
               <span class="screen">
                 <span class="reel-slide is-live reel-over">
-                  <img decoding="async" class="reel-head" src="assets/work/head-dw-desk.jpg" alt="" loading="lazy" width="760" height="46">
-                  <img decoding="async" class="reel-page" src="assets/work/reel-dw-desk.jpg" alt="Scrolling through the massage clinic mock-up: the Room to breathe headline, the about section, the practitioners, the treatments, the fees, the hours, the reviews and the booking details." loading="lazy" width="760" height="7442">
+                  <img decoding="async" class="reel-head" src="assets/work/head-dw-desk.jpg?v=2" alt="" loading="lazy" width="760" height="46">
+                  <img decoding="async" class="reel-page" src="assets/work/reel-dw-desk.jpg?v=2" alt="Scrolling through the massage clinic mock-up: the Room to breathe headline, the about section, the practitioners, the treatments, the fees, the hours, the reviews and the booking details." loading="lazy" width="760" height="7900">
                 </span>
               </span>
             </div>
             <div class="frame-phone" data-reel>
               <span class="screen">
                 <span class="reel-slide is-live reel-over">
-                  <img decoding="async" class="reel-head" src="assets/work/head-dw-mob.jpg" alt="" loading="lazy" width="390" height="76">
-                  <img decoding="async" class="reel-page" src="assets/work/reel-dw-mob.jpg" alt="Scrolling through the massage clinic mock-up on a phone: the Room to breathe headline, the about section, the practitioners, the treatments, the fees, the hours, the reviews and the booking details." loading="lazy" width="390" height="16991">
+                  <img decoding="async" class="reel-head" src="assets/work/head-dw-mob.jpg?v=2" alt="" loading="lazy" width="390" height="76">
+                  <img decoding="async" class="reel-page" src="assets/work/reel-dw-mob.jpg?v=2" alt="Scrolling through the massage clinic mock-up on a phone: the Room to breathe headline, the about section, the practitioners, the treatments, the fees, the hours, the reviews and the booking details." loading="lazy" width="390" height="8849">
                 </span>
               </span>
             </div>
@@ -491,6 +499,7 @@
         </dl>
       </div>
       <form class="form" id="enquiry" action="/api/contact" method="POST" novalidate>
+        <p class="form-req" id="form-req">All fields are required.</p>
         <div class="field">
           <label for="f-name">Name</label>
           <input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="err-name" required>
@@ -522,7 +531,7 @@
 
   <section class="sec sec-intro">
     <div class="pf-intro prose">
-      <h1 class="h1">Projects</h1>
+      <h1 class="h1" tabindex="-1">Projects</h1>
       <p class="role">Haydn McIntyre, Software Developer</p>
       <p>Each one shows what it does and the skills it highlights, with its code on GitHub where it can be shared.</p>
       <nav class="proj-jump" aria-label="Jump to a project">
@@ -563,7 +572,7 @@
         </div>
       </nav>
       <ul class="links-inline">
-        <li><a class="text-link" href="/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+        <li><a class="text-link" href="/resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF), opens in a new tab">Resume (PDF)</a></li>
         <li><a class="text-link" href="#contact" data-mail>Email me</a></li>
         <li><a class="text-link" href="https://www.linkedin.com/in/haydn-mcintyre-17a198346/" rel="noopener">LinkedIn</a></li>
         <li><a class="text-link" href="https://github.com/HaydnM17" rel="noopener">GitHub</a></li>
@@ -587,24 +596,24 @@
             <dd><ul class="chips"><li>Collaborative version control</li><li>Code reviews</li></ul></dd>
           </dl>
           <div class="btn-row">
-            <a class="btn" href="https://github.com/HaydnM17/movement-unlimited-demo" rel="noopener">
+            <a class="btn" href="https://github.com/HaydnM17/movement-unlimited-demo" rel="noopener" aria-label="View the repo, Movement Unlimited, on GitHub">
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
-              <span>View the repo ↗</span>
+              <span>View the repo <span aria-hidden="true">↗</span></span>
             </a>
           </div>
         </div>
         <div class="carousel carousel-mu" data-strip>
           <div class="car-view" tabindex="0" role="group" aria-label="Movement Unlimited screenshots, scrolls sideways">
           <div class="car-track">
-            <button class="car-cell" type="button"><img src="assets/work/head-mu-dashboard.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-dashboard.webp" loading="lazy" decoding="async" alt="Movement Unlimited dashboard showing upcoming sessions."></button>
-            <button class="car-cell" type="button"><img src="assets/work/head-mu-sessions.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-sessions.webp" loading="lazy" decoding="async" alt="Sessions list with export and bulk upload."></button>
-            <button class="car-cell" type="button"><img src="assets/work/head-mu-session-detail.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-session-detail.webp" loading="lazy" decoding="async" alt="Admin Setup Review, showing the session details and its workflow stage."></button>
-            <button class="car-cell" type="button"><img src="assets/work/head-mu-session-create.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-session-create.webp" loading="lazy" decoding="async" alt="Admin Setup, scheduling a session and assigning the client and teacher."></button>
-            <button class="car-cell" type="button"><img src="assets/work/head-mu-session-edit.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-session-edit.webp" loading="lazy" decoding="async" alt="Trainer Log, recording exercises, notes and next steps after an appointment."></button>
-            <button class="car-cell" type="button"><img src="assets/work/head-mu-clients.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-clients.webp" loading="lazy" decoding="async" alt="The client list with quick actions."></button>
-            <button class="car-cell" type="button"><img src="assets/work/head-mu-client-detail.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-client-detail.webp" loading="lazy" decoding="async" alt="A client record with their session history."></button>
-            <button class="car-cell" type="button"><img src="assets/work/head-mu-accounts.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-accounts.webp" loading="lazy" decoding="async" alt="Managing staff accounts and roles."></button>
-            <button class="car-cell" type="button"><img src="assets/work/head-mu-reports.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-reports.webp" loading="lazy" decoding="async" alt="Reports with session statistics over a date range."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Movement Unlimited dashboard showing upcoming sessions."><img src="assets/work/head-mu-dashboard.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-dashboard.webp" loading="lazy" decoding="async" alt="Movement Unlimited dashboard showing upcoming sessions."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Sessions list with export and bulk upload."><img src="assets/work/head-mu-sessions.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-sessions.webp" loading="lazy" decoding="async" alt="Sessions list with export and bulk upload."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Admin Setup Review, showing the session details and its workflow stage."><img src="assets/work/head-mu-session-detail.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-session-detail.webp" loading="lazy" decoding="async" alt="Admin Setup Review, showing the session details and its workflow stage."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Admin Setup, scheduling a session and assigning the client and teacher."><img src="assets/work/head-mu-session-create.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-session-create.webp" loading="lazy" decoding="async" alt="Admin Setup, scheduling a session and assigning the client and teacher."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Trainer Log, recording exercises, notes and next steps after an appointment."><img src="assets/work/head-mu-session-edit.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-session-edit.webp" loading="lazy" decoding="async" alt="Trainer Log, recording exercises, notes and next steps after an appointment."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The client list with quick actions."><img src="assets/work/head-mu-clients.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-clients.webp" loading="lazy" decoding="async" alt="The client list with quick actions."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: A client record with their session history."><img src="assets/work/head-mu-client-detail.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-client-detail.webp" loading="lazy" decoding="async" alt="A client record with their session history."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Managing staff accounts and roles."><img src="assets/work/head-mu-accounts.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-accounts.webp" loading="lazy" decoding="async" alt="Managing staff accounts and roles."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Reports with session statistics over a date range."><img src="assets/work/head-mu-reports.webp" loading="lazy" decoding="async" alt=""><img src="assets/work/reel-mu-reports.webp" loading="lazy" decoding="async" alt="Reports with session statistics over a date range."></button>
           </div>
           </div>
           <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
@@ -629,25 +638,25 @@
             <dd><ul class="chips"><li>Project planning</li><li>Data modelling</li></ul></dd>
           </dl>
           <div class="btn-row">
-            <a class="btn" href="https://github.com/HaydnM17/WorkoutApp" rel="noopener">
+            <a class="btn" href="https://github.com/HaydnM17/WorkoutApp" rel="noopener" aria-label="View the repo, Workout Tracker, on GitHub">
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
-              <span>View the repo ↗</span>
+              <span>View the repo <span aria-hidden="true">↗</span></span>
             </a>
           </div>
         </div>
         <div class="carousel carousel-wk" data-strip>
           <div class="car-view" tabindex="0" role="group" aria-label="Workout Tracker screenshots, scrolls sideways">
           <div class="car-track">
-            <button class="car-cell" type="button"><img src="assets/work/wk-01-home.webp" loading="lazy" decoding="async" alt="Workout Tracker home screen."></button>
-            <button class="car-cell" type="button"><img src="assets/work/wk-02-templates.webp" loading="lazy" decoding="async" alt="Saved workout templates."></button>
-            <button class="car-cell" type="button"><img src="assets/work/wk-03-start.webp" loading="lazy" decoding="async" alt="Starting a session from a template."></button>
-            <button class="car-cell" type="button"><img src="assets/work/wk-04-live.webp" loading="lazy" decoding="async" alt="A live session with its sets still to do."></button>
-            <button class="car-cell" type="button"><img src="assets/work/wk-05-set1.webp" loading="lazy" decoding="async" alt="The first set logged."></button>
-            <button class="car-cell" type="button"><img src="assets/work/wk-08-set4.webp" loading="lazy" decoding="async" alt="Every set in the exercise ticked off."></button>
-            <button class="car-cell" type="button"><img src="assets/work/wk-09-complete.webp" loading="lazy" decoding="async" alt="The session summary after finishing."></button>
-            <button class="car-cell" type="button"><img src="assets/work/wk-10-history.webp" loading="lazy" decoding="async" alt="Workout history."></button>
-            <button class="car-cell" type="button"><img src="assets/work/wk-11-stats.webp" loading="lazy" decoding="async" alt="Statistics built up over time."></button>
-            <button class="car-cell" type="button"><img src="assets/work/wk-12-calendar.webp" loading="lazy" decoding="async" alt="The workout calendar."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Workout Tracker home screen."><img src="assets/work/wk-01-home.webp" loading="lazy" decoding="async" alt="Workout Tracker home screen."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Saved workout templates."><img src="assets/work/wk-02-templates.webp" loading="lazy" decoding="async" alt="Saved workout templates."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Starting a session from a template."><img src="assets/work/wk-03-start.webp" loading="lazy" decoding="async" alt="Starting a session from a template."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: A live session with its sets still to do."><img src="assets/work/wk-04-live.webp" loading="lazy" decoding="async" alt="A live session with its sets still to do."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The first set logged."><img src="assets/work/wk-05-set1.webp" loading="lazy" decoding="async" alt="The first set logged."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Every set in the exercise ticked off."><img src="assets/work/wk-08-set4.webp" loading="lazy" decoding="async" alt="Every set in the exercise ticked off."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The session summary after finishing."><img src="assets/work/wk-09-complete.webp" loading="lazy" decoding="async" alt="The session summary after finishing."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Workout history."><img src="assets/work/wk-10-history.webp" loading="lazy" decoding="async" alt="Workout history."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Statistics built up over time."><img src="assets/work/wk-11-stats.webp" loading="lazy" decoding="async" alt="Statistics built up over time."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The workout calendar."><img src="assets/work/wk-12-calendar.webp" loading="lazy" decoding="async" alt="The workout calendar."></button>
           </div>
           </div>
           <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
@@ -669,19 +678,19 @@
             <dd><ul class="chips"><li>Privacy by design</li></ul></dd>
           </dl>
           <div class="btn-row">
-            <a class="btn" href="https://github.com/HaydnM17/calorie-tracker" rel="noopener">
+            <a class="btn" href="https://github.com/HaydnM17/calorie-tracker" rel="noopener" aria-label="View the repo, Calorie Tracker, on GitHub">
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
-              <span>View the repo ↗</span>
+              <span>View the repo <span aria-hidden="true">↗</span></span>
             </a>
           </div>
         </div>
         <div class="carousel carousel-wk" data-strip>
           <div class="car-view" tabindex="0" role="group" aria-label="Calorie Tracker screenshots, scrolls sideways">
           <div class="car-track">
-            <button class="car-cell" type="button"><img src="assets/work/ct-01-day.jpg" loading="lazy" decoding="async" alt="A day in Calorie Tracker: 750 of a 2,000 calorie goal, with each entry ready to edit, copy or delete."></button>
-            <button class="car-cell" type="button"><img src="assets/work/ct-02-add.jpg" loading="lazy" decoding="async" alt="Adding food: a single item or a whole meal, with saved foods in the dropdown."></button>
-            <button class="car-cell" type="button"><img src="assets/work/ct-03-history.jpg" loading="lazy" decoding="async" alt="History: each past day with its total, items, and how far over or under the goal it went."></button>
-            <button class="car-cell" type="button"><img src="assets/work/ct-04-settings.jpg" loading="lazy" decoding="async" alt="Settings: the daily goal, meals per day, saved foods, and the privacy policy with the option to withdraw consent."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: A day in Calorie Tracker: 750 of a 2,000 calorie goal, with each entry ready to edit, copy or delete."><img src="assets/work/ct-01-day.jpg" loading="lazy" decoding="async" alt="A day in Calorie Tracker: 750 of a 2,000 calorie goal, with each entry ready to edit, copy or delete."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Adding food: a single item or a whole meal, with saved foods in the dropdown."><img src="assets/work/ct-02-add.jpg" loading="lazy" decoding="async" alt="Adding food: a single item or a whole meal, with saved foods in the dropdown."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: History: each past day with its total, items, and how far over or under the goal it went."><img src="assets/work/ct-03-history.jpg" loading="lazy" decoding="async" alt="History: each past day with its total, items, and how far over or under the goal it went."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Settings: the daily goal, meals per day, saved foods, and the privacy policy with the option to withdraw consent."><img src="assets/work/ct-04-settings.jpg" loading="lazy" decoding="async" alt="Settings: the daily goal, meals per day, saved foods, and the privacy policy with the option to withdraw consent."></button>
           </div>
           </div>
           <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
@@ -707,10 +716,10 @@
         <div class="carousel carousel-wk" data-strip>
           <div class="car-view" tabindex="0" role="group" aria-label="Neon Runner screenshots, scrolls sideways">
           <div class="car-track">
-            <button class="car-cell" type="button"><img src="assets/work/neon-runner-01.jpg" loading="lazy" decoding="async" alt="The Neon Runner splash screen with the game logo and a loading bar."></button>
-            <button class="car-cell" type="button"><img src="assets/work/neon-runner-02.jpg" loading="lazy" decoding="async" alt="The Tap to Start screen: three neon lanes with the hover car above the left and right buttons."></button>
-            <button class="car-cell" type="button"><img src="assets/work/neon-runner-03.jpg" loading="lazy" decoding="async" alt="Mid-game: red crates falling down three lanes toward the car, with the score at the bottom."></button>
-            <button class="car-cell" type="button"><img src="assets/work/neon-runner-04.jpg" loading="lazy" decoding="async" alt="The Game Over screen with the final score and a prompt to play again."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The Neon Runner splash screen with the game logo and a loading bar."><img src="assets/work/neon-runner-01.jpg" loading="lazy" decoding="async" alt="The Neon Runner splash screen with the game logo and a loading bar."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The Tap to Start screen: three neon lanes with the hover car above the left and right buttons."><img src="assets/work/neon-runner-02.jpg" loading="lazy" decoding="async" alt="The Tap to Start screen: three neon lanes with the hover car above the left and right buttons."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Mid-game: red crates falling down three lanes toward the car, with the score at the bottom."><img src="assets/work/neon-runner-03.jpg" loading="lazy" decoding="async" alt="Mid-game: red crates falling down three lanes toward the car, with the score at the bottom."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The Game Over screen with the final score and a prompt to play again."><img src="assets/work/neon-runner-04.jpg" loading="lazy" decoding="async" alt="The Game Over screen with the final score and a prompt to play again."></button>
           </div>
           </div>
           <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
@@ -736,16 +745,16 @@
             <dd><ul class="chips"><li>Data analysis</li><li>Information design</li></ul></dd>
           </dl>
           <div class="btn-row">
-            <a class="btn" href="https://github.com/HaydnM17/contoso-power-bi-dashboard" rel="noopener">
+            <a class="btn" href="https://github.com/HaydnM17/contoso-power-bi-dashboard" rel="noopener" aria-label="View the repo, Contoso Dashboard, on GitHub">
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
-              <span>View the repo ↗</span>
+              <span>View the repo <span aria-hidden="true">↗</span></span>
             </a>
           </div>
         </div>
         <div class="carousel carousel-wide" data-strip>
           <div class="car-view" tabindex="0" role="group" aria-label="Contoso dashboard screenshots, scrolls sideways">
           <div class="car-track">
-            <button class="car-cell" type="button"><img src="assets/work/contoso-report.jpg" loading="lazy" decoding="async" alt="The Contoso sales and profit report: cards for total sales, profit, margin and units, profit by year, channel and product category, and the top and bottom ten products by units sold, with slicers for year, channel and category."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The Contoso sales and profit report: cards for total sales, profit, margin and units, profit by year, channel and product category, and the top and bottom ten products by units sold, with slicers for year, channel and category."><img src="assets/work/contoso-report.jpg" loading="lazy" decoding="async" alt="The Contoso sales and profit report: cards for total sales, profit, margin and units, profit by year, channel and product category, and the top and bottom ten products by units sold, with slicers for year, channel and category."></button>
           </div>
           </div>
           <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
@@ -770,16 +779,16 @@
             <dd><ul class="chips"><li>Refactoring</li></ul></dd>
           </dl>
           <div class="btn-row">
-            <a class="btn" href="https://github.com/HaydnM17/mario-cloud-coin-hunter" rel="noopener">
+            <a class="btn" href="https://github.com/HaydnM17/mario-cloud-coin-hunter" rel="noopener" aria-label="View the repo, Mario Cloud Coin Hunter, on GitHub">
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
-              <span>View the repo ↗</span>
+              <span>View the repo <span aria-hidden="true">↗</span></span>
             </a>
           </div>
         </div>
         <div class="carousel carousel-wide" data-strip>
           <div class="car-view" tabindex="0" role="group" aria-label="Mario Cloud Coin Hunter screenshots, scrolls sideways">
           <div class="car-track">
-            <button class="car-cell" type="button"><img src="assets/work/mario-gameplay.jpg" loading="lazy" decoding="async" alt="Gameplay: Mario flying between clouds collecting coins while Goombas walk in, with the score, wave, best score and lives across the top."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: Gameplay: Mario flying between clouds collecting coins while Goombas walk in, with the score, wave, best score and lives across the top."><img src="assets/work/mario-gameplay.jpg" loading="lazy" decoding="async" alt="Gameplay: Mario flying between clouds collecting coins while Goombas walk in, with the score, wave, best score and lives across the top."></button>
           </div>
           </div>
           <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
@@ -806,17 +815,17 @@
             <dd><ul class="chips"><li>Website design</li><li>Website hosting</li></ul></dd>
           </dl>
           <div class="btn-row">
-            <a class="btn" href="https://haydnmcintyre.ca/" rel="noopener">
-              <span>View the live site ↗</span>
+            <a class="btn" href="https://haydnmcintyre.ca/" rel="noopener" aria-label="View the live site, haydnmcintyre.ca">
+              <span>View the live site <span aria-hidden="true">↗</span></span>
             </a>
           </div>
         </div>
         <div class="carousel carousel-wide carousel-site" data-strip>
           <div class="car-view" tabindex="0" role="group" aria-label="haydnmcintyre.ca screenshots, scrolls sideways">
           <div class="car-track">
-            <button class="car-cell" type="button"><img src="assets/work/site-desk-1.jpg" loading="lazy" decoding="async" alt="The home page of haydnmcintyre.ca: my name and title over a dark green nebula, with the Projects wheel of projects below."></button>
-            <button class="car-cell" type="button"><img src="assets/work/site-desk-2.jpg" loading="lazy" decoding="async" alt="The Projects page: the Movement Unlimited article with its description, skill chips and a sideways strip of screenshots."></button>
-            <button class="car-cell" type="button"><img src="assets/work/site-desk-3.jpg" loading="lazy" decoding="async" alt="The Skills section: languages, frameworks, data, design and architecture, tools and professional skills as chips."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The home page of haydnmcintyre.ca: my name and title over a dark green nebula, with the Projects wheel of projects below."><img src="assets/work/site-desk-1.jpg" loading="lazy" decoding="async" alt="The home page of haydnmcintyre.ca: my name and title over a dark green nebula, with the Projects wheel of projects below."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The Projects page: the Movement Unlimited article with its description, skill chips and a sideways strip of screenshots."><img src="assets/work/site-desk-2.jpg" loading="lazy" decoding="async" alt="The Projects page: the Movement Unlimited article with its description, skill chips and a sideways strip of screenshots."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The Skills section: languages, frameworks, data, design and architecture, tools and professional skills as chips."><img src="assets/work/site-desk-3.jpg" loading="lazy" decoding="async" alt="The Skills section: languages, frameworks, data, design and architecture, tools and professional skills as chips."></button>
           </div>
           </div>
           <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
@@ -838,19 +847,19 @@
             <dd><ul class="chips"><li>Website design</li><li>Website hosting</li></ul></dd>
           </dl>
           <div class="btn-row">
-            <a class="btn" href="https://haydnm17.github.io/sample-coffee-shop/" rel="noopener">
-              <span>View the live site ↗</span>
+            <a class="btn" href="https://haydnm17.github.io/sample-coffee-shop/" rel="noopener" aria-label="View the live site, Coffee Shop mock-up">
+              <span>View the live site <span aria-hidden="true">↗</span></span>
             </a>
-            <a class="btn" href="https://github.com/HaydnM17/sample-coffee-shop" rel="noopener">
+            <a class="btn" href="https://github.com/HaydnM17/sample-coffee-shop" rel="noopener" aria-label="View the code, Coffee Shop mock-up, on GitHub">
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
-              <span>View the code ↗</span>
+              <span>View the code <span aria-hidden="true">↗</span></span>
             </a>
           </div>
         </div>
         <div class="carousel carousel-wide carousel-site" data-strip>
           <div class="car-view" tabindex="0" role="group" aria-label="Coffee Shop website mock-up screenshots, scrolls sideways">
           <div class="car-track">
-            <button class="car-cell" type="button"><img src="assets/work/sample-cc-desk-1.jpg" loading="lazy" decoding="async" alt="The Coffee Shop mock-up home page: the headline &quot;Open early. Tuesday to Sunday&quot; in tall cream capitals over a dark espresso machine pouring a single drip, with a Find us button and the opening hours."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The Coffee Shop mock-up home page: the headline &quot;Open early. Tuesday to Sunday&quot; in tall cream capitals over a dark espresso machine pouring a single drip, with a Find us button and the opening hours."><img src="assets/work/sample-cc-desk-1.jpg?v=2" loading="lazy" decoding="async" alt="The Coffee Shop mock-up home page: the headline &quot;Open early. Tuesday to Sunday&quot; in tall cream capitals over a dark espresso machine pouring a single drip, with a Find us button and the opening hours."></button>
           </div>
           </div>
           <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
@@ -873,19 +882,19 @@
             <dd><ul class="chips"><li>Website design</li><li>Website hosting</li></ul></dd>
           </dl>
           <div class="btn-row">
-            <a class="btn" href="https://haydnm17.github.io/sample-nail-studio/" rel="noopener">
-              <span>View the live site ↗</span>
+            <a class="btn" href="https://haydnm17.github.io/sample-nail-studio/" rel="noopener" aria-label="View the live site, Nail Studio mock-up">
+              <span>View the live site <span aria-hidden="true">↗</span></span>
             </a>
-            <a class="btn" href="https://github.com/HaydnM17/sample-nail-studio" rel="noopener">
+            <a class="btn" href="https://github.com/HaydnM17/sample-nail-studio" rel="noopener" aria-label="View the code, Nail Studio mock-up, on GitHub">
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
-              <span>View the code ↗</span>
+              <span>View the code <span aria-hidden="true">↗</span></span>
             </a>
           </div>
         </div>
         <div class="carousel carousel-wide carousel-site" data-strip>
           <div class="car-view" tabindex="0" role="group" aria-label="Nail Studio website mock-up screenshots, scrolls sideways">
           <div class="car-track">
-            <button class="car-cell" type="button"><img src="assets/work/sample-ll-desk-1.jpg" loading="lazy" decoding="async" alt="The Nail Studio mock-up home page: the studio name in a large serif over a near-black background with a hand with red nails, with Book an appointment, Call and See our work buttons and the opening status."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The Nail Studio mock-up home page: the studio name in a large serif over a near-black background with a hand with red nails, with Book an appointment, Call and See our work buttons and the opening status."><img src="assets/work/sample-ll-desk-1.jpg?v=2" loading="lazy" decoding="async" alt="The Nail Studio mock-up home page: the studio name in a large serif over a near-black background with a hand with red nails, with Book an appointment, Call and See our work buttons and the opening status."></button>
           </div>
           </div>
           <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
@@ -908,19 +917,19 @@
             <dd><ul class="chips"><li>Website design</li><li>Website hosting</li></ul></dd>
           </dl>
           <div class="btn-row">
-            <a class="btn" href="https://haydnm17.github.io/sample-massage-clinic/" rel="noopener">
-              <span>View the live site ↗</span>
+            <a class="btn" href="https://haydnm17.github.io/sample-massage-clinic/" rel="noopener" aria-label="View the live site, Massage Clinic mock-up">
+              <span>View the live site <span aria-hidden="true">↗</span></span>
             </a>
-            <a class="btn" href="https://github.com/HaydnM17/sample-massage-clinic" rel="noopener">
+            <a class="btn" href="https://github.com/HaydnM17/sample-massage-clinic" rel="noopener" aria-label="View the code, Massage Clinic mock-up, on GitHub">
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><use href="#i-github"/></svg>
-              <span>View the code ↗</span>
+              <span>View the code <span aria-hidden="true">↗</span></span>
             </a>
           </div>
         </div>
         <div class="carousel carousel-wide carousel-site" data-strip>
           <div class="car-view" tabindex="0" role="group" aria-label="Massage Clinic website mock-up screenshots, scrolls sideways">
           <div class="car-track">
-            <button class="car-cell" type="button"><img src="assets/work/sample-dw-desk-1.jpg" loading="lazy" decoding="async" alt="The Massage Clinic mock-up home page: the headline &quot;Room to breathe&quot; over a dark photo of stacked stones, with the Massage Clinic name and Book an appointment and See treatments buttons."></button>
+            <button class="car-cell" type="button" aria-haspopup="dialog" aria-label="Enlarge: The Massage Clinic mock-up home page: the headline &quot;Room to breathe&quot; over a dark photo of stacked stones, with the Massage Clinic name and Book an appointment and See treatments buttons."><img src="assets/work/sample-dw-desk-1.jpg?v=2" loading="lazy" decoding="async" alt="The Massage Clinic mock-up home page: the headline &quot;Room to breathe&quot; over a dark photo of stacked stones, with the Massage Clinic name and Book an appointment and See treatments buttons."></button>
           </div>
           </div>
           <button class="car-btn car-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
@@ -928,7 +937,7 @@
         </div>
       </article>
         <div class="back-row">
-          <a class="btn" href="/" data-go="home">← Back to the home page</a>
+          <a class="btn" href="/" data-go="home"><span aria-hidden="true">←</span> Back to the home page</a>
         </div>
       </div>
     </div>
@@ -972,7 +981,7 @@
 <div class="boot" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
-<script src="space-scene.js?v=52" defer></script>
-<script src="script.js?v=86" defer></script>
+<script src="space-scene.js?v=53" defer></script>
+<script src="script.js?v=87" defer></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   --raised:      #131E1A;
   --chalk:       #ECF1EC;
   --mist:        #93A79A;   /* 7.53:1 on ground */
-  --moss:        #6F8276;   /* 4.69:1 on ground */
+  --moss:        #7E9285;   /* 5.80:1 on ground, 5.16:1 on the raised form fill (was #6F8276, 4.21:1 there) */
   --brass:       #E5B457;
   --brass-dim:   #B98C33;
   --brass-light: #F3CF7C;
@@ -26,6 +26,7 @@
   --line-2:      rgba(236, 241, 236, 0.16);   /* frames, dropdown */
   --line-3:      rgba(236, 241, 236, 0.22);   /* chips, phone halo */
   --line-int:    rgba(236, 241, 236, 0.24);   /* anything interactive */
+  --line-field:  #6F8276;                     /* text field edges: 4.21:1 on the form, over the 3:1 WCAG 1.4.11 asks for */
 
   --display: "Cormorant Garamond", Georgia, serif;
   --sans:    "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -46,6 +47,9 @@ html {
   background: var(--ground);
   color-scheme: dark;
   scroll-behavior: smooth;
+  /* Keeps a focused or linked element clear of the fixed header (76px) and the fixed section arrows. */
+  scroll-padding-top: 100px;
+  scroll-padding-bottom: 80px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -83,7 +87,7 @@ html.js[data-page="home"] main[data-page="home"],
 html.js[data-page="portfolio"] main[data-page="portfolio"] { display: block; }
 
 .skip {
-  position: fixed; top: 10px; left: 10px; z-index: 200;
+  position: fixed; top: 10px; left: 10px; z-index: 10000; /* above the splash (9999) */
   padding: 10px 14px; border-radius: 8px;
   background: var(--brass); color: var(--ink);
   font: 500 14px/1 var(--sans);
@@ -117,26 +121,29 @@ html.js[data-page="portfolio"] main[data-page="portfolio"] { display: block; }
   pointer-events: none;
   opacity: 0.85;
 }
+/* Peak alphas (green .6, electric .22, brass .12, times the layer's .85) are capped so the body text colour (--mist) keeps 4.5:1 or better under any glow, and under two of them overlapping at 60% strength: 5.0:1 under the green alone, 5.2:1 under the electric, 4.8:1 for green plus electric. */
 .nebula span {
   position: absolute; display: block; border-radius: 50%;
   will-change: transform;
 }
+/* The global Pause motion control. */
+html.motion-paused .nebula span { animation-play-state: paused !important; }
 .neb-green {
   width: 50vw; height: 50vw; min-width: 380px; min-height: 380px;
   top: 4%; left: 46%;
-  background: radial-gradient(circle, rgba(28, 95, 74, 1), transparent 66%);
+  background: radial-gradient(circle, rgba(28, 95, 74, 0.6), transparent 66%);
   animation: drift1 26s ease-in-out infinite alternate;
 }
 .neb-electric {
   width: 40vw; height: 40vw; min-width: 300px; min-height: 300px;
   top: 40%; left: 64%;
-  background: radial-gradient(circle, rgba(63, 217, 192, 0.42), transparent 64%);
+  background: radial-gradient(circle, rgba(63, 217, 192, 0.22), transparent 64%);
   animation: drift2 34s ease-in-out infinite alternate;
 }
 .neb-brass {
   width: 32vw; height: 32vw; min-width: 240px; min-height: 240px;
   top: 2%; left: 20%;
-  background: radial-gradient(circle, rgba(229, 180, 87, 0.2), transparent 66%);
+  background: radial-gradient(circle, rgba(229, 180, 87, 0.12), transparent 66%);
   animation: drift3 42s ease-in-out infinite alternate;
 }
 
@@ -167,6 +174,8 @@ html[data-page="portfolio"] .mark-fallback { display: none; }
 
 .content { position: relative; z-index: 2; }
 .content:focus { outline: none; }
+/* Focus moves here when the view changes, so it is announced; no ring is needed on a heading. */
+main h1[tabindex="-1"]:focus { outline: none; }
 
 .top-fade {
   position: fixed; top: 0; left: 0; right: 0; height: 170px; z-index: 19;
@@ -255,6 +264,8 @@ html.booting *, html.booting *::before, html.booting *::after {
   opacity: 1; visibility: visible;
   transition: opacity 0.2s, visibility 0s;
 }
+/* Escape hides it while the pointer or focus is still on it (WCAG 1.4.13); script.js sets and clears the class. */
+.nav-drop.is-dismissed .drop-wrap { opacity: 0; visibility: hidden; transition: none; }
 .drop-panel {
   display: grid;
   min-width: 204px;
@@ -516,7 +527,7 @@ body.is-locked { overflow: hidden; }
   font: 500 11px/1.4 var(--mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--moss);
+  color: var(--mist);
 }
 .facts dd { margin: 0; font: 400 16px/1.4 var(--sans); color: var(--chalk); }
 .facts dd small {
@@ -1080,16 +1091,16 @@ main[data-page="portfolio"] #web-app { padding-top: 34vh; }
   width: 100%;
   background: rgba(10, 16, 14, 0.8);
   color: var(--chalk);
-  border: 1px solid var(--line-int);
+  border: 1px solid var(--line-field);
   border-radius: 10px;
   padding: 14px 16px;
   font: 300 16px/1.3 var(--sans);
-  outline: none;
   transition: border-color 0.25s;
 }
 .field textarea { line-height: 1.5; resize: vertical; min-height: 140px; }
 .field input:focus, .field textarea:focus { border-color: var(--brass); }
-.field input:focus-visible, .field textarea:focus-visible { outline: none; }
+/* The same 2px brass ring as every other control (the global rule above), not just a border change. */
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
 .field [aria-invalid="true"] { border-color: var(--danger); }
 .err { margin: 0; font: 400 13px/1.4 var(--sans); color: var(--danger); }
 .form .btn-brass { justify-self: start; }
@@ -1097,7 +1108,13 @@ main[data-page="portfolio"] #web-app { padding-top: 34vh; }
 .form-status { margin: 0; font: 400 14px/1.5 var(--sans); color: var(--mist); }
 .form-status[data-state="ok"] { color: var(--success); }
 .form-status[data-state="bad"] { color: var(--danger); }
-.form-status:empty { display: none; }
+/* Always in the layout so the live region exists before it speaks; empty, it is visually hidden and takes no room. */
+.form-status:empty {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.form-req { margin: 0; font: 300 14px/1.5 var(--sans); color: var(--mist); }
 .ts-slot:empty { display: none; }
 
 /* ---- Portfolio page --------------------------------------------------- */
@@ -1145,7 +1162,7 @@ main[data-page="portfolio"] #web-app { padding-top: 34vh; }
   font: 500 11px/1.4 var(--mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--moss);
+  color: var(--mist);
 }
 .role-list dd { margin: 12px 0 0; }
 .role-list dd + dt { margin-top: 22px; }
@@ -1312,6 +1329,11 @@ main[data-page="portfolio"] #web-app { padding-top: 34vh; }
   transition: border-color 0.25s, color 0.25s;
 }
 .lightbox-close:hover, .lightbox-close:focus-visible { border-color: var(--brass); color: var(--brass); }
+/* Over a light screenshot a lone brass ring is 1.9:1, so the ring is brass between two dark rings. The transparent outline is what Windows high contrast mode draws instead. */
+.lightbox-close:focus-visible {
+  outline: 2px solid transparent; outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--brass), 0 0 0 6px var(--ground);
+}
 
 /* ---- Footer ----------------------------------------------------------- */
 .site-foot {
@@ -1687,3 +1709,43 @@ html.splash-lifting .boot { opacity: 0 !important; transition: none !important; 
 
 /* The gold buttons no longer sweep a shine across themselves on a loop. */
 .sheen { animation: none !important; }
+
+/* ---- Pause motion ------------------------------------------------------
+   One global control in the header, beside the nav on a wide screen and
+   beside the menu button on a narrow one. Pressed means motion is paused.
+   The icon shows what a press does next: pause bars while things move, a
+   play triangle while they are stopped. 38px wide, 44px on a phone, both
+   over the 24px WCAG 2.5.8 asks for. */
+.site-head .nav { margin-left: auto; }
+.motion-toggle {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-grid; place-items: center;
+  width: 38px; height: 38px; margin-left: 22px;
+  padding: 0;
+  background: linear-gradient(135deg, rgba(236, 241, 236, 0.08), rgba(10, 16, 14, 0.5) 50%, rgba(63, 217, 192, 0.06));
+  border: 1px solid var(--line-int);
+  border-radius: 8px;
+  color: var(--mist);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.motion-toggle:hover, .motion-toggle:focus-visible { color: var(--chalk); border-color: rgba(229, 180, 87, 0.75); box-shadow: 0 0 22px rgba(229, 180, 87, 0.18); }
+.motion-toggle .mt-play { display: none; }
+.motion-toggle[aria-pressed="true"] { color: var(--brass); border-color: rgba(229, 180, 87, 0.6); }
+.motion-toggle[aria-pressed="true"] .mt-pause { display: none; }
+.motion-toggle[aria-pressed="true"] .mt-play { display: block; }
+/* The visible label, shown on hover and keyboard focus. Its text is changed by the script; the button's own name stays "Pause motion" and aria-pressed carries the state. */
+.mt-tip {
+  position: absolute; top: calc(100% + 8px); right: 0;
+  padding: 6px 10px; border-radius: 6px;
+  background: rgba(15, 24, 21, 0.96); border: 1px solid var(--line-2);
+  color: var(--chalk); font: 400 13px/1 var(--sans); white-space: nowrap;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.2s, visibility 0s 0.2s;
+}
+.motion-toggle:hover .mt-tip, .motion-toggle:focus-visible .mt-tip { opacity: 1; visibility: visible; transition: opacity 0.2s, visibility 0s; }
+html:not(.js) .motion-toggle { display: none; }
+@media (max-width: 900px) {
+  .motion-toggle { width: 44px; height: 44px; margin-left: auto; margin-right: 10px; }
+}

@@ -410,7 +410,9 @@
       this._raf = requestAnimationFrame(function (t) { self._tick(t); });
       if (!this._renderer) return;
       var dt = this._last ? Math.min((now - this._last) / 1000, 0.05) : 0; this._last = now;
-      if (!this._reduce) this._t += dt;
+      // Reduced motion and the page's Pause motion button (a paused attribute) both freeze the scene's own time; the scroll-driven camera below still runs.
+      var halted = this._reduce || this.hasAttribute('paused');
+      if (!halted) this._t += dt;
       var t = this._t;
 
       // The page changes mark-h and frame-y when it switches between home and
@@ -493,7 +495,7 @@
       }
 
       // Stars drift toward you even at rest; faster travel makes them bigger, like streaks.
-      var arr = this._stars.geometry.attributes.position.array, drift = this._reduce ? 0 : 7 * dt;
+      var arr = this._stars.geometry.attributes.position.array, drift = halted ? 0 : 7 * dt;
       var lo = camZ - SPAN + 20, hi = camZ + 20;
       for (var i = 2; i < arr.length; i += 3) {
         var z = arr[i] + drift;

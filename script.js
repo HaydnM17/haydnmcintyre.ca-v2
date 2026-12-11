@@ -107,6 +107,54 @@
   /* Anything that has to reconsider itself when the motion preference flips. */
   var onStillChange = [];
 
+  /* ---- Pause motion -----------------------------------------------------
+     One switch for everything that moves on its own: the work wheel's preview
+     reels, the screenshot strips' drift, the drifting glows and the 3D
+     scene's own motion (WCAG 2.2.2). It is separate from reduced motion,
+     which also pins panels in place and skips the camera ride; the scroll
+     driven camera keeps working while paused. The choice is kept in
+     localStorage. With no saved choice it starts paused only if the visitor
+     asked their system for reduced motion. */
+  var PAUSE_KEY = "hm-motion";
+  var savedChoice = false;
+  var paused = motionQuery.matches;
+  try {
+    var savedMotion = win.localStorage.getItem(PAUSE_KEY);
+    if (savedMotion === "paused" || savedMotion === "playing") {
+      savedChoice = true;
+      paused = savedMotion === "paused";
+    }
+  } catch (err) { /* storage blocked: the choice just lasts for this visit */ }
+  var onPauseChange = [];
+  var motionBtn = doc.getElementById("motion-toggle");
+  var motionTip = doc.getElementById("motion-tip");
+  var applyPause = function () {
+    root.classList.toggle("motion-paused", paused);
+    /* The scene reads this attribute each frame, the same way it reads reduced motion. */
+    doc.querySelectorAll("space-scene").forEach(function (el) {
+      if (paused) el.setAttribute("paused", ""); else el.removeAttribute("paused");
+    });
+    if (motionBtn) motionBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+    if (motionTip) motionTip.textContent = paused ? "Play motion" : "Pause motion";
+    onPauseChange.forEach(function (fn) { fn(); });
+  };
+  if (motionBtn) {
+    motionBtn.addEventListener("click", function () {
+      paused = !paused;
+      savedChoice = true;
+      try { win.localStorage.setItem(PAUSE_KEY, paused ? "paused" : "playing"); } catch (err) { /* see above */ }
+      applyPause();
+    });
+  }
+  if (typeof motionQuery.addEventListener === "function") {
+    motionQuery.addEventListener("change", function (e) {
+      if (savedChoice) return;
+      paused = e.matches;
+      applyPause();
+    });
+  }
+  applyPause();
+
   /* Set by the preview reels once they exist, so the scroll tick can start
      them the moment their panel finishes arriving. */
   var syncReels = null;
@@ -166,6 +214,14 @@
   /* Prevents the default, sets the page, then after a frame scrolls to the
      anchor. The frame matters: the new page has to lay out before its
      anchor has a position. */
+  /* A new view has to be announced, and keyboard focus should start in it:
+     the heading takes focus (it carries tabindex="-1" and no ring) without
+     scrolling, so the scroll below stays in charge of the position. */
+  var focusView = function (page) {
+    var h = pages[page] && pages[page].querySelector("h1");
+    if (h) h.focus({ preventScroll: true });
+  };
+
   var go = function (page, anchor) {
     var changed = show(page);
     if (!isFile) {
@@ -174,7 +230,7 @@
     /* The dropdown opens on focus as well as hover. Dropping focus closes it. */
     if (doc.activeElement && doc.activeElement.blur) doc.activeElement.blur();
     if (changed) {
-      win.requestAnimationFrame(function () { scrollToAnchor(anchor); kick(); });
+      win.requestAnimationFrame(function () { scrollToAnchor(anchor); kick(); focusView(page); });
     } else {
       scrollToAnchor(anchor);
     }
@@ -192,9 +248,10 @@
 
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   win.addEventListener("popstate", function () {
-    show(pageFromLocation());
+    var page = pageFromLocation();
+    var changed = show(page);
     var anchor = location.hash.slice(1);
-    win.requestAnimationFrame(function () { scrollToAnchor(anchor, true); kick(); });
+    win.requestAnimationFrame(function () { scrollToAnchor(anchor, true); kick(); if (changed) focusView(page); });
   });
 
   show(pageFromLocation());
@@ -206,13 +263,27 @@
   var menuBtn = doc.getElementById("menu-toggle");
   var menuPanel = doc.getElementById("mobile-nav");
   var menuScrim = doc.getElementById("nav-scrim");
-  var setMenu = function (open) {
+  /* While the panel is open the page behind it cannot be reached by Tab or a
+     screen reader's browse keys, only the panel, the menu button and the
+     Pause motion button. */
+  var setBehindInert = function (on) {
+    doc.querySelectorAll("#content, .jump, .brand").forEach(function (el) {
+      if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert");
+    });
+  };
+  /* restore: put focus back on the menu button. Wanted when the menu is
+     dismissed (button, scrim, Escape); not when a link inside it has been
+     followed, since that moves focus to the new place itself. */
+  var setMenu = function (open, restore) {
     if (!menuBtn || !menuPanel || !menuScrim) return;
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     doc.body.classList.toggle("is-locked", open);
+    setBehindInert(open);
     if (open) {
       menuPanel.hidden = false;
       menuScrim.hidden = false;
+      var firstLink = menuPanel.querySelector("a");
+      if (firstLink) firstLink.focus({ preventScroll: true });
       /* A frame between unhiding and the class, or the transition has no
          start state to move from and the panel simply appears. */
       win.requestAnimationFrame(function () {
@@ -220,6 +291,7 @@
         menuScrim.classList.add("is-open");
       });
     } else {
+      if (restore) menuBtn.focus();
       menuPanel.classList.remove("is-open");
       menuScrim.classList.remove("is-open");
       win.setTimeout(function () {
@@ -232,18 +304,36 @@
   };
   if (menuBtn && menuPanel && menuScrim) {
     menuBtn.addEventListener("click", function () {
-      setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
+      setMenu(menuBtn.getAttribute("aria-expanded") !== "true", true);
     });
-    menuScrim.addEventListener("click", function () { setMenu(false); });
+    menuScrim.addEventListener("click", function () { setMenu(false, true); });
     doc.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") {
-        setMenu(false);
-        menuBtn.focus();
+        setMenu(false, true);
       }
     });
     win.addEventListener("resize", function () {
       if (win.innerWidth > 900) setMenu(false);
     }, { passive: true });
+  }
+
+  /* The Projects drop-down opens on hover and on focus. Escape closes it while
+     the pointer or focus is still on it (WCAG 1.4.13); it comes back when the
+     pointer leaves or focus moves away and returns. Focus inside it goes back
+     to the Projects link first, so it is not left on a hidden link. */
+  var navDrop = doc.querySelector(".nav-drop");
+  if (navDrop) {
+    doc.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || navDrop.classList.contains("is-dismissed")) return;
+      if (!navDrop.matches(":hover") && !navDrop.matches(":focus-within")) return;
+      navDrop.classList.add("is-dismissed");
+      var lead = navDrop.firstElementChild;
+      if (lead && navDrop.contains(doc.activeElement) && doc.activeElement !== lead) lead.focus();
+    });
+    navDrop.addEventListener("mouseleave", function () { navDrop.classList.remove("is-dismissed"); });
+    navDrop.addEventListener("focusout", function (e) {
+      if (!e.relatedTarget || !navDrop.contains(e.relatedTarget)) navDrop.classList.remove("is-dismissed");
+    });
   }
 
   /* ---- Nav highlighting -------------------------------------------------
@@ -902,7 +992,7 @@
     };
 
     var sync = function () {
-      var should = !finite && !motionQuery.matches && !capture &&
+      var should = !finite && !motionQuery.matches && !capture && !paused &&
         !held.hover && !held.press && !held.hidden && !held.off &&
         !held.step && !held.away;
       if (should === running) return;
@@ -917,6 +1007,7 @@
     };
 
     var hold = function (key, on) { held[key] = on; sync(); };
+    onPauseChange.push(sync);
 
     /* Arrows step one capture and hand back to the drift once it has landed. */
     var stepTimer = 0;
@@ -1076,6 +1167,8 @@
       this.index = 0;
       this.timer = 0;
       this.running = false;
+      /* Pointer over it, or focus in it: it holds still while you look. */
+      this.held = false;
     }
 
     /* Frames inside an approach panel spend most of their life tiny and faded
@@ -1245,7 +1338,18 @@
       this.frame.classList.remove("is-running");
       win.clearTimeout(this.timer);
       if (this.cursor) this.cursor.classList.remove("is-on", "is-click");
-      if (was) this.tell("reel-stop", {});
+      if (was) {
+        /* A scroll is a CSS transition and would carry on to the end on its
+           own, so freeze the page where it is. Starting again replays the
+           slide from the top. */
+        var pg = this.slides[this.index] && this.slides[this.index].querySelector(".reel-page");
+        if (pg) {
+          var tf = win.getComputedStyle(pg).transform;
+          pg.style.transition = "none";
+          pg.style.transform = tf === "none" ? "translateY(0)" : tf;
+        }
+        this.tell("reel-stop", {});
+      }
     };
 
     var reels = [];
@@ -1257,7 +1361,7 @@
 
     var syncOne = function (reel) {
       var onPage = !reel.owner || reel.owner.getAttribute("data-page") === current;
-      if (reel.onScreen && !doc.hidden && onPage && reel.arrived()) reel.start();
+      if (reel.onScreen && !doc.hidden && onPage && reel.arrived() && !paused && !reel.held) reel.start();
       else reel.stop();
     };
 
@@ -1278,6 +1382,21 @@
        properly. All three restart the frames from the top. */
     var refresh = function () { reels.forEach(syncOne); };
     syncReels = refresh;
+    onPauseChange.push(refresh);
+
+    /* Pause on hover and on keyboard focus, for the whole card it sits in. */
+    reels.forEach(function (reel) {
+      var host = reel.frame.closest("a.wheel-cell") || reel.frame;
+      var hold = function (on) {
+        if (reel.held === on) return;
+        reel.held = on;
+        syncOne(reel);
+      };
+      host.addEventListener("pointerenter", function () { hold(true); });
+      host.addEventListener("pointerleave", function () { hold(false); });
+      host.addEventListener("focusin", function () { hold(true); });
+      host.addEventListener("focusout", function () { hold(false); });
+    });
 
     var resyncAll = function () {
       reels.forEach(function (reel) { reel.stop(); syncOne(reel); });
