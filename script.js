@@ -1543,15 +1543,16 @@
   var view = wheel.querySelector(".car-view");
   if (!view) return;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var leftFor = function (id) {
+  var leftFor = function (id, opening) {
     if (id === "web-app") return 0;
     var cell = wheel.querySelector(".wheel-cell[href=\"/portfolio#" + id + "\"]");
     if (!cell) return null;
     var left = Math.max(0, cell.offsetLeft + cell.offsetWidth / 2 - view.clientWidth / 2);
     /* Never scroll so far that Movement Unlimited, the first card, is cut off at the left edge: on a
-       narrow screen the wheel starts at the very beginning instead of centring this card. */
+       narrow screen the wheel starts at the very beginning instead of centring this card. This applies only
+       when the page opens; the buttons always centre their card. */
     var first = wheel.querySelector(".wheel-cell");
-    if (first && id !== "web-app") left = Math.min(left, Math.max(0, first.offsetLeft - 12));
+    if (first && opening) left = Math.min(left, Math.max(0, first.offsetLeft - 12));
     return left;
   };
   document.querySelectorAll("[data-wheel-to]").forEach(function (btn) {
@@ -1564,7 +1565,7 @@
   ["pointerdown", "wheel", "keydown"].forEach(function (ev) { view.addEventListener(ev, function () { touched = true; }, { passive: true }); });
   var open = function () {
     if (touched) return;
-    var left = leftFor("mobile");
+    var left = leftFor("mobile", true);
     if (left !== null) view.scrollLeft = left;
   };
   open();
