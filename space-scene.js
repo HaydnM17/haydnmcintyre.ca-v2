@@ -255,7 +255,7 @@
       var lamp = new THREE.PointLight(BRASS, 3200, 0, 2); lamp.position.set(0, 0, 8);
       var logo = new THREE.Group(); logo.add(mark); logo.add(halo); logo.add(glow); logo.add(lamp);
       scene.add(logo);
-      this._logo = logo; this._gold = gold; this._haloMat = haloMat; this._glowMat = glowMat; this._lamp = lamp;
+      this._goldBase = gold.color.clone(); this._logo = logo; this._gold = gold; this._haloMat = haloMat; this._glowMat = glowMat; this._lamp = lamp;
 
       // The same mark again, small and off to the side, for a page with no hero
       // to fly through. Same geometry and the same brass, but its own materials:
@@ -452,6 +452,15 @@
       var logo = this._logo; logo.position.set(0, LIFT, -this._d0);
       // Full turns that linger facing front and whip through the back; the spin winds down
       // and freezes before the square-up begins, so the fly-through target is always stable.
+      // Dim the mark as the camera closes on it, so text the page brings in
+      // over it (My work, then Skills) stays readable while the mark fills the frame.
+      var dim = 1 - 0.6 * smooth(Math.min(1, Math.max(0, (e - 0.5) / 0.4)));
+      var gkm = num(this, 'glow', 1);
+      this._gold.color.copy(this._goldBase).multiplyScalar(dim);
+      this._gold.emissiveIntensity = 0.42 * gkm * dim;
+      this._lamp.intensity = 3200 * gkm * dim * dim;
+      this._haloMat.opacity = 0.2 * gkm * dim;
+      this._glowMat.opacity = 0.85 * gkm * dim;
       var spinGate = 1 - smooth(Math.min(1, e / 0.5));
       this._phi = (this._phi || 0) + (halted ? 0 : dt) * sway * 0.16 * spinGate;
       var turn = turnOf(this._phi);
